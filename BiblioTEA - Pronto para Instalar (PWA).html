@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#F6F7FB">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="BiblioTEA">
+    <meta name="description" content="Um espaço leve, calmo e visual para compreender e acolher o espectro autista.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23F5F6FA'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='16' y1='32' x2='112' y2='96' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF7B9C'/%3E%3Cstop offset='25%25' stop-color='%23FFB36B'/%3E%3Cstop offset='50%25' stop-color='%236CD4B8'/%3E%3Cstop offset='75%25' stop-color='%2370B5F9'/%3E%3Cstop offset='100%25' stop-color='%23A585F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M42 82C30.8 82 22 74.2 22 64C22 53.8 30.8 46 42 46C54.2 46 60.4 64 64 64C67.6 64 73.8 82 86 82C97.2 82 106 74.2 106 64C106 53.8 97.2 46 86 46C73.8 46 67.6 64 64 64C60.4 64 54.2 82 42 82Z' fill='none' stroke='url(%23g)' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23F5F6FA'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='24' y1='45' x2='156' y2='135' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF7B9C'/%3E%3Cstop offset='25%25' stop-color='%23FFB36B'/%3E%3Cstop offset='50%25' stop-color='%236CD4B8'/%3E%3Cstop offset='75%25' stop-color='%2370B5F9'/%3E%3Cstop offset='100%25' stop-color='%23A585F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M58 115C42.2 115 30 104 30 90C30 76 42.2 65 58 65C75 65 84 90 90 90C96 90 105 115 122 115C137.8 115 150 104 150 90C150 76 137.8 65 122 65C105 65 96 90 90 90C84 90 75 115 58 115Z' fill='none' stroke='url(%23g)' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <title>BiblioTEA — Universo TEA</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonte Plus Jakarta Sans & Inter para estética nativa iOS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: '#F5F6FA',
+                        ink: '#1C1D24',
+                        muted: '#7B7F93',
+                        pastel: {
+                            blue: '#DCEBF8',
+                            mint: '#D1F2EA',
+                            peach: '#FCE6D4',
+                            pink: '#FADCEB',
+                            yellow: '#FDECC8',
+                            lavender: '#E8DCFC'
+                        }
+                    },
+                    boxShadow: {
+                        card: '0 8px 28px -6px rgba(28, 29, 36, 0.05), 0 2px 8px -2px rgba(28, 29, 36, 0.03)',
+                        soft: '0 14px 36px -10px rgba(139, 118, 219, 0.18)',
+                        nav: '0 14px 38px -6px rgba(28, 29, 36, 0.13)',
+                        pill: '0 8px 20px -4px rgba(28, 29, 36, 0.24)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #F5F6FA;
+            color: #1C1D24;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Feedback tátil estilo iOS */
+        .tap-scale {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, box-shadow 0.22s ease;
+        }
+        .tap-scale:active {
+            transform: scale(0.95);
+        }
+
+        /* Emojis nativos Apple iOS nítidos */
+        .ios-emoji {
+            display: inline-block;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        /* Animação calma e fluida de gradientes pastel em blur na Tela de Boas-Vindas */
+        .pastel-mesh {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: linear-gradient(160deg, #FBF9FF 0%, #F3F8FD 50%, #FDF8F5 100%);
+            z-index: 0;
+        }
+
+        .pastel-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(58px);
+            opacity: 0.85;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 340px;
+            height: 340px;
+            background: #E2D4FC;
+            top: -8%;
+            left: -10%;
+            animation: floatOrb1 16s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: 320px;
+            height: 320px;
+            background: #C8F1E7;
+            top: 18%;
+            right: -12%;
+            animation: floatOrb2 19s ease-in-out infinite alternate;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: #FDE2CE;
+            bottom: -10%;
+            left: 5%;
+            animation: floatOrb3 17s ease-in-out infinite alternate;
+        }
+
+        .orb-4 {
+            width: 280px;
+            height: 280px;
+            background: #FAD5E8;
+            bottom: 16%;
+            right: 8%;
+            animation: floatOrb4 21s ease-in-out infinite alternate;
+        }
+
+        .orb-5 {
+            width: 260px;
+            height: 260px;
+            background: #D3E8FC;
+            top: 42%;
+            left: 25%;
+            animation: floatOrb2 18s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatOrb1 {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(45px, 35px) scale(1.08); }
+            100% { transform: translate(15px, 70px) scale(0.96); }
+        }
+
+        @keyframes floatOrb2 {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-50px, 40px) scale(1.1); }
+            100% { transform: translate(-25px, -35px) scale(0.95); }
+        }
+
+        @keyframes floatOrb3 {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(40px, -45px) scale(1.07); }
+            100% { transform: translate(-20px, -25px) scale(1.02); }
+        }
+
+        @keyframes floatOrb4 {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-35px, -40px) scale(1.12); }
+            100% { transform: translate(25px, 20px) scale(0.94); }
+        }
+
+        /* Animação sutil no símbolo do infinito */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .infinity-float {
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        /* Aura pulsante para a Página 3: Pausa & Calma Sensorial */
+        .calm-ring-outer {
+            animation: calmRipple 8s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+        .calm-ring-mid {
+            animation: calmRipple 8s ease-in-out 0.6s infinite;
+            will-change: transform, opacity;
+        }
+        .calm-core {
+            animation: calmCorePulse 8s ease-in-out infinite;
+            will-change: transform;
+        }
+        @keyframes calmRipple {
+            0%, 100% { transform: scale(0.84); opacity: 0.35; }
+            50% { transform: scale(1.18); opacity: 0.72; }
+        }
+        @keyframes calmCorePulse {
+            0%, 100% { transform: scale(0.94); }
+            50% { transform: scale(1.07); }
+        }
+        .calm-paused {
+            animation-play-state: paused !important;
+        }
+
+        /* Transições suaves de tela e modais */
+        .screen-fade-out {
+            opacity: 0;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+
+        .pop-in {
+            animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Scrollbar oculta para aparência nativa */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="selection:bg-purple-200/60">
+
+    <!-- =========================================================
+         1. TELA DE BOAS-VINDAS (FULLSCREEN + GRADIENTES PASTEL EM BLUR)
+         ========================================================= -->
+    <section
+        id="welcome-screen"
+        class="fixed inset-0 z-50 w-full h-[100dvh] flex flex-col justify-between items-center px-6 py-10 transition-all duration-500 ease-out"
+    >
+        <!-- Camada isolada de Gradientes Pastel Fluidos em Blur -->
+        <div class="pastel-mesh" aria-hidden="true">
+            <div class="pastel-orb orb-1"></div>
+            <div class="pastel-orb orb-2"></div>
+            <div class="pastel-orb orb-3"></div>
+            <div class="pastel-orb orb-4"></div>
+            <div class="pastel-orb orb-5"></div>
+        </div>
+
+        <!-- Topo minimalista -->
+        <div class="relative z-10 pt-2">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/65 backdrop-blur-md border border-white/80 shadow-sm text-[12px] font-semibold text-ink/75 tracking-tight">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Espaço sensorial amigável
+            </span>
+        </div>
+
+        <!-- Conteúdo Central Acolhedor -->
+        <div class="relative z-10 w-full max-w-sm mx-auto text-center flex flex-col items-center">
+            <!-- Card translúcido com o Símbolo do Infinito Colorido -->
+            <div class="infinity-float w-24 h-24 rounded-[30px] bg-white/75 backdrop-blur-xl border border-white shadow-soft flex items-center justify-center mb-6">
+                <svg class="w-14 h-14" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Símbolo do infinito colorido">
+                    <defs>
+                        <linearGradient id="infinityRainbow" x1="6" y1="12" x2="114" y2="52" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FF7B9C" />
+                            <stop offset="25%" stop-color="#FFB36B" />
+                            <stop offset="50%" stop-color="#6CD4B8" />
+                            <stop offset="75%" stop-color="#70B5F9" />
+                            <stop offset="100%" stop-color="#A585F7" />
+                        </linearGradient>
+                    </defs>
+                    <path
+                        d="M35 48C22.85 48 14 39.94 14 32C14 24.06 22.85 16 35 16C48.5 16 55.5 32 60 32C64.5 32 71.5 48 85 48C97.15 48 106 39.94 106 32C106 24.06 97.15 16 85 16C71.5 16 64.5 32 60 32C55.5 32 48.5 48 35 48Z"
+                        stroke="url(#infinityRainbow)"
+                        stroke-width="9.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </div>
+
+            <h1 class="font-display text-[32px] sm:text-[36px] font-extrabold text-ink tracking-tight leading-tight mb-2.5">
+                BiblioTEA
+            </h1>
+
+            <!-- Frase central curta e acolhedora -->
+            <p class="text-[15px] text-ink/70 font-medium leading-relaxed max-w-[260px]">
+                Um lugar leve, calmo e visual para compreender e acolher o espectro autista.
+            </p>
+        </div>
+
+        <!-- Rodapé da Boas-Vindas: Botão Principal + Assinatura Luke Costa -->
+        <div class="relative z-10 w-full max-w-sm mx-auto flex flex-col items-center gap-4 pb-2">
+            <button
+                type="button"
+                onclick="enterApp()"
+                class="w-full py-4 px-6 rounded-full bg-ink text-white font-semibold text-[15px] shadow-pill flex items-center justify-center gap-2.5 tap-scale"
+            >
+                <span>Entrar no meu espaço</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </button>
+
+            <p class="text-[11.5px] text-ink/55 font-medium tracking-wide text-center">
+                Idealizado e desenvolvido por <span class="font-bold text-ink/80">Luke Costa</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. APLICATIVO PRINCIPAL (FULLSCREEN NATIVO iOS)
+         ========================================================= -->
+    <div id="app-shell" class="min-h-[100dvh] w-full bg-surface flex flex-col items-center relative">
+
+        <!-- Cabeçalho Superior -->
+        <header class="w-full max-w-xl px-5 pt-6 pb-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Ícone com infinito colorido -->
+                <button
+                    type="button"
+                    onclick="reopenWelcome()"
+                    title="Ver tela de abertura"
+                    class="w-11 h-11 rounded-full bg-white shadow-card border border-white flex items-center justify-center tap-scale"
+                >
+                    <svg class="w-7 h-7" viewBox="0 0 120 64" fill="none">
+                        <path
+                            d="M35 48C22.85 48 14 39.94 14 32C14 24.06 22.85 16 35 16C48.5 16 55.5 32 60 32C64.5 32 71.5 48 85 48C97.15 48 106 39.94 106 32C106 24.06 97.15 16 85 16C71.5 16 64.5 32 60 32C55.5 32 48.5 48 35 48Z"
+                            stroke="url(#infinityRainbow)"
+                            stroke-width="10"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                </button>
+                <div>
+                    <p class="text-[12px] font-medium text-muted leading-none mb-1">Bem-vindo(a) ao</p>
+                    <div class="flex items-center gap-1.5">
+                        <h2 class="font-display text-[20px] font-extrabold text-ink tracking-tight leading-none">BiblioTEA</h2>
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/2728.png" alt="" class="ios-emoji w-4 h-4">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de ação rápida no topo (fiel à imagem de referência) -->
+            <div class="flex items-center gap-2">
+                <button
+                    id="pwa-install-btn"
+                    type="button"
+                    onclick="triggerPwaInstall()"
+                    class="hidden px-3.5 py-2 rounded-full bg-ink text-white text-[11.5px] font-bold shadow-card flex items-center gap-1.5 tap-scale"
+                    title="Instalar BiblioTEA no celular"
+                >
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                    <span>Instalar</span>
+                </button>
+                <button
+                    type="button"
+                    onclick="openTipOfDay()"
+                    class="w-10 h-10 rounded-full bg-white shadow-card flex items-center justify-center text-ink/75 tap-scale"
+                    title="Pílula rápida sobre TEA"
+                >
+                    <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f4a1.png" alt="" class="ios-emoji w-4 h-4">
+                </button>
+                <button
+                    type="button"
+                    onclick="switchTab('about')"
+                    class="w-10 h-10 rounded-full bg-white shadow-card flex items-center justify-center text-ink/75 tap-scale"
+                    title="Sobre o BiblioTEA"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             PÁGINA 1: INÍCIO (MEU ESPAÇO)
+             ========================================================= -->
+        <main id="page-home" class="w-full max-w-xl px-5 pb-32 pt-2 flex-1">
+
+            <!-- CARD 1: CHECK-IN SENSORIAL & EMOCIONAL (Múltipla escolha + rótulos + Emojis iOS) -->
+            <section class="bg-white rounded-[30px] p-5 shadow-card border border-white mb-3.5">
+                <div class="flex items-start justify-between gap-2 mb-1">
+                    <h3 class="font-display text-[17px] font-bold text-ink leading-snug">
+                        Como você está se sentindo hoje?
+                    </h3>
+                    <span id="mood-counter-badge" class="hidden shrink-0 px-2.5 py-1 rounded-full bg-pastel-lavender/70 text-[11px] font-bold text-purple-900">
+                        0 selecionados
+                    </span>
+                </div>
+                <p class="text-[12.5px] text-muted mb-4">
+                    Você pode tocar em <span class="font-semibold text-ink/80">um ou mais estados</span> do seu momento
+                </p>
+
+                <!-- Grade com 12 opções de Emojis Nativos do iOS e rótulo embaixo -->
+                <div id="mood-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-x-2.5 gap-y-3.5">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <!-- Feedback acolhedor ao selecionar emojis -->
+                <div id="mood-feedback" class="hidden mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <p id="mood-feedback-text" class="text-[12px] font-medium text-ink/80 leading-snug"></p>
+                    <button
+                        type="button"
+                        onclick="clearSelectedMoods()"
+                        class="text-[11px] font-bold text-muted hover:text-ink shrink-0 tap-scale"
+                    >
+                        Limpar
+                    </button>
+                </div>
+            </section>
+
+            <!-- CARD 2: BARRA PÍLULA DE NOTA & SUGESTÕES (Inspirada na referência) -->
+            <button
+                type="button"
+                onclick="openNoteSheet()"
+                class="w-full bg-white rounded-[26px] px-5 py-4 shadow-card border border-white flex items-center justify-between gap-3 mb-3.5 tap-scale text-left"
+            >
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-9 h-9 rounded-full bg-surface flex items-center justify-center shrink-0">
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f4dd.png" alt="" class="ios-emoji w-4 h-4">
+                    </div>
+                    <div class="min-w-0">
+                        <span id="note-preview-title" class="block text-[13.5px] font-semibold text-ink/90 truncate">
+                            Adicionar nota ou sugestão
+                        </span>
+                        <span id="note-preview-sub" class="block text-[11.5px] text-muted truncate mt-0.5">
+                            Gatilhos, conquistas ou contexto
+                        </span>
+                    </div>
+                </div>
+                <span id="note-action-badge" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-ink font-bold text-lg leading-none shrink-0">
+                    +
+                </span>
+            </button>
+
+            <!-- CARD DINÂMICO: BOTÃO "GUARDAR REGISTRO" (Aparece ao escolher emoji + nota ou sugestão) -->
+            <div id="save-record-wrapper" class="hidden mb-5">
+                <div class="pop-in bg-gradient-to-r from-[#E6DBFC] via-[#DCEEFB] to-[#D4F3EA] p-[1.5px] rounded-[28px] shadow-soft">
+                    <div class="bg-white/95 backdrop-blur-md rounded-[26.5px] px-6 py-5 flex flex-col gap-4">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div id="save-record-emojis" class="flex -space-x-1.5 shrink-0"></div>
+                            <div class="min-w-0">
+                                <p class="text-[13.5px] font-extrabold text-ink leading-tight">
+                                    Registro pronto
+                                </p>
+                                <p id="save-record-summary" class="text-[12px] text-muted truncate mt-0.5"></p>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="saveFullRecord()"
+                            class="w-full bg-ink text-white font-bold text-[13.5px] px-6 py-3.5 rounded-full shadow-pill flex items-center justify-center gap-2 tap-scale"
+                        >
+                            <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f4be.png" alt="" class="ios-emoji w-4 h-4">
+                            <span>Guardar registro</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selo discreto indicando quantos registros já foram guardados -->
+            <button
+                id="saved-count-banner"
+                type="button"
+                onclick="switchTab('records')"
+                class="hidden w-full mb-5 flex items-center justify-between gap-4 bg-white/95 border border-white rounded-[26px] px-6 py-4 shadow-card tap-scale text-left"
+            >
+                <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/2705.png" alt="" class="ios-emoji w-4 h-4 shrink-0">
+                    <span id="saved-count-text" class="text-[13px] font-semibold text-ink/85 leading-snug">1 registro salvo</span>
+                </div>
+                <span class="shrink-0 whitespace-nowrap text-[11px] font-bold text-purple-700 bg-pastel-lavender/65 px-3.5 py-1.5 rounded-full">
+                    Histórico
+                </span>
+            </button>
+
+            <!-- Dupla principal de Cards Pastel com ondas orgânicas (Amarelo & Lavanda da referência) -->
+            <section>
+                <div class="flex items-center justify-between mb-3 px-0.5">
+                    <h3 class="font-display text-[16px] font-bold text-ink">
+                        Para descobrir agora
+                    </h3>
+                    <button
+                        type="button"
+                        onclick="switchTab('library')"
+                        class="text-[12px] font-bold text-purple-700 tap-scale"
+                    >
+                        Ver biblioteca →
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-3.5 mb-3.5">
+                    <!-- Card Amarelo Pastel -->
+                    <button
+                        type="button"
+                        onclick="openStory('espectro')"
+                        class="relative overflow-hidden rounded-[28px] bg-[#FDF0CE] p-5 min-h-[204px] flex flex-col justify-between text-left shadow-card tap-scale group"
+                    >
+                        <!-- Ondas decorativas suaves como na referência -->
+                        <svg class="absolute inset-x-0 bottom-0 w-full h-28 opacity-55 pointer-events-none" viewBox="0 0 200 110" preserveAspectRatio="none">
+                            <path d="M0,45 C55,15 130,75 200,35 L200,110 L0,110 Z" fill="#F9DF9B"/>
+                            <path d="M0,72 C70,45 140,95 200,62 L200,110 L0,110 Z" fill="#F6D275"/>
+                        </svg>
+
+                        <div class="relative z-10 flex items-center justify-between w-full mb-3">
+                            <span class="w-9 h-9 rounded-2xl bg-white/85 backdrop-blur-sm flex items-center justify-center shadow-sm">
+                                <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f308.png" alt="" class="ios-emoji w-5 h-5">
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/75 text-[10.5px] font-bold text-amber-900">
+                                3 min
+                            </span>
+                        </div>
+
+                        <div class="relative z-10">
+                            <h4 class="font-display text-[15.5px] font-extrabold text-ink leading-snug mb-1.5">
+                                Por que é um Espectro?
+                            </h4>
+                            <p class="text-[11.5px] font-medium text-ink/75 leading-relaxed">
+                                Muito além de "leve ou grave": entenda as dimensões do neurodesenvolvimento
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Card Lavanda Pastel -->
+                    <button
+                        type="button"
+                        onclick="openStory('sensorial')"
+                        class="relative overflow-hidden rounded-[28px] bg-[#ECE2FE] p-5 min-h-[204px] flex flex-col justify-between text-left shadow-card tap-scale group"
+                    >
+                        <svg class="absolute inset-x-0 bottom-0 w-full h-28 opacity-60 pointer-events-none" viewBox="0 0 200 110" preserveAspectRatio="none">
+                            <path d="M0,38 C65,75 130,15 200,48 L200,110 L0,110 Z" fill="#DEC9FD"/>
+                            <path d="M0,68 C60,45 145,88 200,58 L200,110 L0,110 Z" fill="#CEB2FC"/>
+                        </svg>
+
+                        <div class="relative z-10 flex items-center justify-between w-full mb-3">
+                            <span class="w-9 h-9 rounded-2xl bg-white/85 backdrop-blur-sm flex items-center justify-center shadow-sm">
+                                <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f3a7.png" alt="" class="ios-emoji w-5 h-5">
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/75 text-[10.5px] font-bold text-purple-900">
+                                8 sentidos
+                            </span>
+                        </div>
+
+                        <div class="relative z-10">
+                            <h4 class="font-display text-[15.5px] font-extrabold text-ink leading-snug mb-1.5">
+                                Mundo Sensorial
+                            </h4>
+                            <p class="text-[11.5px] font-medium text-ink/75 leading-relaxed">
+                                Hiper e hipossensibilidade, interocepção e sobrecarga do sistema nervoso
+                            </p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Dupla complementar em Menta & Pêssego Pastel (inspirada no topo da referência) -->
+                <div class="grid grid-cols-2 gap-3.5">
+                    <!-- Card Menta -->
+                    <button
+                        type="button"
+                        onclick="openStory('hiperfoco')"
+                        class="rounded-[26px] bg-[#D4F4EC] p-5 text-left shadow-card tap-scale flex flex-col justify-between min-h-[154px]"
+                    >
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-full bg-white/85 flex items-center justify-center">
+                                <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f52d.png" alt="" class="ios-emoji w-4 h-4">
+                            </span>
+                            <span class="text-[10.5px] font-bold text-teal-900/75">Interesses</span>
+                        </div>
+                        <div>
+                            <h4 class="font-display text-[14.5px] font-extrabold text-ink leading-snug mb-1">
+                                Hiperfoco & Paixões
+                            </h4>
+                            <p class="text-[11.5px] text-ink/75 leading-relaxed">
+                                Estado de fluxo, prazer genuíno e organização emocional através de temas profundos
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Card Pêssego -->
+                    <button
+                        type="button"
+                        onclick="openStory('stimming')"
+                        class="rounded-[26px] bg-[#FDE7D6] p-5 text-left shadow-card tap-scale flex flex-col justify-between min-h-[154px]"
+                    >
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-full bg-white/85 flex items-center justify-center">
+                                <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f49b.png" alt="" class="ios-emoji w-4 h-4">
+                            </span>
+                            <span class="text-[10.5px] font-bold text-amber-900/75">Regulação</span>
+                        </div>
+                        <div>
+                            <h4 class="font-display text-[14.5px] font-extrabold text-ink leading-snug mb-1">
+                                O que é Stimming?
+                            </h4>
+                            <p class="text-[11.5px] text-ink/75 leading-relaxed">
+                                Por que movimentos e sons repetitivos equilibram os sentidos e aliviam tensões
+                            </p>
+                        </div>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- =========================================================
+             PÁGINA 2: BIBLIOTECA TEA
+             ========================================================= -->
+        <main id="page-library" class="hidden w-full max-w-xl px-5 pb-32 pt-2 flex-1 space-y-4">
+            <div class="flex items-center justify-between px-0.5">
+                <div>
+                    <h1 class="font-display text-[22px] font-extrabold text-ink tracking-tight leading-tight">
+                        Biblioteca TEA
+                    </h1>
+                    <p class="text-[12.5px] text-muted mt-0.5">
+                        Guias visuais, práticos e acolhedores
+                    </p>
+                </div>
+                <span id="lib-saved-count" class="px-3.5 py-1.5 rounded-full bg-white shadow-card text-[11.5px] font-bold text-purple-900">
+                    0 salvos
+                </span>
+            </div>
+
+            <!-- Busca instantânea -->
+            <div class="relative">
+                <input
+                    id="lib-search-input"
+                    type="text"
+                    oninput="handleLibrarySearch(this.value)"
+                    placeholder="Buscar tema (ex: sensorial, masking, direitos)..."
+                    class="w-full rounded-full bg-white pl-11 pr-10 py-3.5 text-[13.5px] text-ink placeholder:text-muted/75 shadow-card border border-white focus:outline-none focus:ring-2 focus:ring-purple-300"
+                >
+                <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <button
+                    id="lib-clear-search"
+                    type="button"
+                    onclick="clearLibrarySearch()"
+                    class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface text-muted text-[11px] font-bold flex items-center justify-center tap-scale"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <!-- Filtros em pílulas -->
+            <div id="lib-categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- Card Interativo: Mito ou Verdade? -->
+            <section class="rounded-[28px] bg-gradient-to-br from-[#ECE2FE] via-[#E3EEFD] to-[#D6F4EC] p-[1.5px] shadow-card">
+                <div class="bg-white/95 backdrop-blur-md rounded-[26.5px] p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1.5 text-[11.5px] font-extrabold text-purple-900">
+                            <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f9e0.png" alt="" class="ios-emoji w-4 h-4">
+                            Mito ou Verdade?
+                        </span>
+                        <span id="myth-progress" class="text-[11px] font-bold text-muted bg-surface px-2.5 py-1 rounded-full">1 de 6</span>
+                    </div>
+
+                    <p id="myth-statement" class="font-display text-[15px] font-bold text-ink leading-snug mb-4"></p>
+
+                    <div id="myth-actions" class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="answerMyth(false)" class="py-3 rounded-full bg-[#FADCEB]/80 text-pink-950 font-bold text-[13px] tap-scale">
+                            Mito
+                        </button>
+                        <button type="button" onclick="answerMyth(true)" class="py-3 rounded-full bg-[#D1F2EA]/90 text-teal-950 font-bold text-[13px] tap-scale">
+                            Verdade
+                        </button>
+                    </div>
+
+                    <div id="myth-answer-box" class="hidden mt-1 space-y-3">
+                        <div class="rounded-2xl bg-surface p-4">
+                            <div class="flex items-center gap-2 mb-1">
+                                <img id="myth-result-emoji" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f389.png" alt="" class="ios-emoji w-4 h-4">
+                                <span id="myth-result-title" class="text-[13px] font-extrabold text-ink"></span>
+                            </div>
+                            <p id="myth-explanation" class="text-[12.5px] text-ink/80 leading-relaxed"></p>
+                        </div>
+                        <button type="button" onclick="nextMyth()" class="w-full py-3 rounded-full bg-ink text-white text-[12.5px] font-bold tap-scale">
+                            Próxima carta →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cabeçalho de resultados -->
+            <div class="flex items-center justify-between px-0.5 pt-1">
+                <h2 class="font-display text-[16px] font-bold text-ink">Guias essenciais</h2>
+                <span id="lib-results-count" class="text-[12px] font-semibold text-muted">14 guias</span>
+            </div>
+
+            <!-- Grade de Cards Pastel -->
+            <div id="lib-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+            <!-- Estado vazio -->
+            <div id="lib-empty-state" class="hidden bg-white rounded-[28px] p-8 text-center shadow-card">
+                <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f50d.png" alt="" class="ios-emoji w-8 h-8 mx-auto mb-3">
+                <p class="font-display text-[15px] font-bold text-ink mb-1">Nenhum guia encontrado</p>
+                <p class="text-[12.5px] text-muted mb-4">Tente outra palavra-chave ou limpe os filtros.</p>
+                <button type="button" onclick="resetLibraryFilters()" class="px-5 py-2.5 rounded-full bg-ink text-white text-[12.5px] font-bold tap-scale">
+                    Ver todos os guias
+                </button>
+            </div>
+        </main>
+
+        <!-- =========================================================
+             PÁGINA 3: PAUSA & CALMA SENSORIAL
+             ========================================================= -->
+        <main id="page-calm" class="hidden w-full max-w-xl px-5 pb-32 pt-2 flex-1">
+            <div class="flex items-center justify-between px-0.5 mb-5">
+                <div>
+                    <h1 class="font-display text-[22px] font-extrabold text-ink tracking-tight leading-tight">
+                        Pausa &amp; Calma
+                    </h1>
+                    <p class="text-[12.5px] text-muted mt-0.5">
+                        Respiração guiada para regulação sensorial
+                    </p>
+                </div>
+                <span id="calm-sessions-badge" class="px-3.5 py-1.5 rounded-full bg-white shadow-card text-[11.5px] font-bold text-purple-900">
+                    0 ciclos
+                </span>
+            </div>
+
+            <!-- Seletor de ritmos -->
+            <div class="grid grid-cols-3 gap-2.5 mb-6">
+                <button id="calm-preset-box" type="button" onclick="setCalmPreset('box')" class="py-2.5 px-3 rounded-2xl bg-ink text-white text-[12px] font-bold tap-scale">
+                    Equilíbrio
+                </button>
+                <button id="calm-preset-soft" type="button" onclick="setCalmPreset('soft')" class="py-2.5 px-3 rounded-2xl bg-white text-ink/80 text-[12px] font-bold shadow-card tap-scale">
+                    Relaxar
+                </button>
+                <button id="calm-preset-sensory" type="button" onclick="setCalmPreset('sensory')" class="py-2.5 px-3 rounded-2xl bg-white text-ink/80 text-[12px] font-bold shadow-card tap-scale">
+                    Sensorial
+                </button>
+            </div>
+
+            <!-- Aura pulsante inspirada na referência -->
+            <div class="bg-white rounded-[34px] p-8 shadow-card border border-white flex flex-col items-center text-center mb-5">
+                <div class="relative w-56 h-56 flex items-center justify-center mb-6">
+                    <div id="calm-ring-outer" class="calm-ring-outer absolute inset-0 rounded-full bg-[#ECE2FE]"></div>
+                    <div id="calm-ring-mid" class="calm-ring-mid absolute inset-5 rounded-full bg-[#D7C4FC]"></div>
+                    <div id="calm-core" class="calm-core relative z-10 w-32 h-32 rounded-full bg-gradient-to-br from-[#A585F7] to-[#7D66E8] shadow-soft flex flex-col items-center justify-center text-white">
+                        <span id="calm-phase-label" class="font-display text-[19px] font-extrabold tracking-tight">Inspire</span>
+                        <span id="calm-seconds-label" class="text-[14px] font-semibold text-white/85 mt-0.5">4s</span>
+                    </div>
+                </div>
+
+                <p id="calm-helper-text" class="text-[13px] text-ink/75 font-medium max-w-[260px] leading-relaxed mb-6">
+                    Ritmo uniforme para reorganizar o foco e o corpo.
+                </p>
+
+                <div class="flex items-center justify-center gap-3 w-full">
+                    <button type="button" onclick="resetCalmSession()" class="w-12 h-12 rounded-full bg-surface text-ink flex items-center justify-center tap-scale" title="Reiniciar ciclo">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 15.36A8 8 0 0018.36 8.64M18.36 8.64L20 10M5.64 15.36L4 14" />
+                        </svg>
+                    </button>
+                    <button type="button" onclick="toggleCalmSession()" class="flex-1 max-w-[190px] py-3.5 px-6 rounded-full bg-ink text-white font-bold text-[14px] shadow-pill tap-scale">
+                        <span id="calm-toggle-label">Pausar</span>
+                    </button>
+                    <button type="button" onclick="completeCalmCycle()" class="w-12 h-12 rounded-full bg-[#D1F2EA] text-teal-950 flex items-center justify-center tap-scale" title="Marcar ciclo concluído">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- =========================================================
+             PÁGINA 4: MEUS REGISTROS (HISTÓRICO PERSISTENTE)
+             ========================================================= -->
+        <main id="page-records" class="hidden w-full max-w-xl px-5 pb-32 pt-2 flex-1 space-y-4">
+            <div class="flex items-center justify-between px-0.5">
+                <div>
+                    <h1 class="font-display text-[22px] font-extrabold text-ink tracking-tight leading-tight">
+                        Meus registros
+                    </h1>
+                    <p class="text-[12.5px] text-muted mt-0.5">
+                        Seu histórico fica salvo neste aparelho
+                    </p>
+                </div>
+                <button
+                    id="records-clear-all-btn"
+                    type="button"
+                    onclick="clearAllRecords()"
+                    class="hidden px-3.5 py-1.5 rounded-full bg-white shadow-card text-[11.5px] font-bold text-rose-600 tap-scale"
+                >
+                    Limpar tudo
+                </button>
+            </div>
+
+            <!-- Faixa dos últimos 7 dias -->
+            <section class="bg-white rounded-[28px] p-5 shadow-card border border-white">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-display text-[15px] font-bold text-ink">Últimos 7 dias</h2>
+                    <span id="records-week-badge" class="px-3 py-1 rounded-full bg-pastel-lavender/65 text-[11px] font-bold text-purple-900">
+                        0 dias ativos
+                    </span>
+                </div>
+                <div id="records-week-grid" class="grid grid-cols-7 gap-1.5"></div>
+            </section>
+
+            <!-- Dupla de cards de resumo pastel -->
+            <div class="grid grid-cols-2 gap-3.5">
+                <div class="rounded-[26px] bg-[#ECE2FE] p-5 shadow-card">
+                    <p class="text-[11.5px] font-bold text-purple-900/75 mb-2">Total salvo</p>
+                    <p id="records-stat-total" class="font-display text-[28px] font-extrabold text-ink leading-none">0</p>
+                    <p class="text-[11.5px] text-ink/65 mt-1">check-ins guardados</p>
+                </div>
+                <div class="rounded-[26px] bg-[#FDF0C8] p-5 shadow-card">
+                    <p class="text-[11.5px] font-bold text-amber-900/75 mb-2">Mais frequente</p>
+                    <div class="flex items-center gap-2">
+                        <div id="records-stat-top-emoji-box" class="w-8 h-8 rounded-full bg-white/85 flex items-center justify-center shrink-0">
+                            <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/2728.png" alt="" class="ios-emoji w-4 h-4">
+                        </div>
+                        <p id="records-stat-top-label" class="font-display text-[15.5px] font-extrabold text-ink truncate">—</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linha do tempo -->
+            <div class="flex items-center justify-between px-0.5 pt-1">
+                <h2 class="font-display text-[16px] font-bold text-ink">Histórico</h2>
+                <span id="records-list-count" class="text-[12px] font-semibold text-muted">0 itens</span>
+            </div>
+
+            <div id="records-list" class="space-y-3"></div>
+
+            <div id="records-empty-state" class="bg-white rounded-[28px] p-8 text-center shadow-card border border-white">
+                <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f4d3.png" alt="" class="ios-emoji w-8 h-8 mx-auto mb-3">
+                <p class="font-display text-[15.5px] font-bold text-ink mb-1">Nenhum registro ainda</p>
+                <p class="text-[12.5px] text-muted mb-4">Escolha um ou mais emojis e adicione uma nota na tela inicial.</p>
+                <button type="button" onclick="switchTab('home')" class="px-5 py-2.5 rounded-full bg-ink text-white text-[12.5px] font-bold tap-scale">
+                    Ir para Início
+                </button>
+            </div>
+        </main>
+
+        <!-- =========================================================
+             PÁGINA 5: SOBRE O APP & IDEALIZADOR (LUKE COSTA)
+             ========================================================= -->
+        <main id="page-about" class="hidden w-full max-w-xl px-5 pb-32 pt-2 flex-1 space-y-4">
+            <!-- Cabeçalho da Página -->
+            <div class="px-0.5 mb-2">
+                <h1 class="font-display text-[22px] font-extrabold text-ink tracking-tight leading-tight">
+                    Sobre o BiblioTEA
+                </h1>
+                <p class="text-[12.5px] text-muted mt-0.5">
+                    Propósito, rigor informativo e quem deu vida a este espaço
+                </p>
+            </div>
+
+            <!-- Card 1: Propósito e Necessidade do App -->
+            <section class="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#ECE2FE] via-[#E3EEFD] to-[#D6F4EC] p-[1.5px] shadow-card">
+                <div class="bg-white/95 backdrop-blur-md rounded-[28.5px] p-6">
+                    <div class="flex items-center gap-3 mb-3.5">
+                        <span class="w-10 h-10 rounded-2xl bg-[#ECE2FE] flex items-center justify-center shrink-0">
+                            <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f4d6.png" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/2728.png';" alt="Propósito do BiblioTEA" class="ios-emoji w-5 h-5">
+                        </span>
+                        <div>
+                            <h2 class="font-display text-[17px] font-extrabold text-ink leading-tight">Por que o BiblioTEA existe?</h2>
+                            <p class="text-[11.5px] font-semibold text-purple-900/75 mt-0.5">Informação acolhedora, visual e necessária</p>
+                        </div>
+                    </div>
+
+                    <p class="text-[13.5px] text-ink/85 leading-relaxed mb-3">
+                        O <strong>BiblioTEA</strong> nasceu com a missão de transformar a forma como o Transtorno do Espectro Autista (TEA) é compreendido no dia a dia. Em um cenário onde a desinformação e o excesso de termos clínicos frios ainda geram barreiras e preconceitos, este espaço oferece conteúdo confiável em uma experiência leve, sensorial e intuitiva.
+                    </p>
+                    <p class="text-[13px] text-ink/75 leading-relaxed">
+                        Pensado tanto para pessoas no espectro quanto para familiares, educadores e amigos, o aplicativo combina guias práticos, check-in sensorial e pausas de respiração para promover autoconhecimento, empatia e acolhimento real.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Card 2: Fontes, Seriedade e Compromisso -->
+            <section class="bg-white rounded-[30px] p-6 shadow-card border border-white">
+                <div class="flex items-center gap-3 mb-3.5">
+                    <span class="w-10 h-10 rounded-2xl bg-[#D1F2EA] flex items-center justify-center shrink-0">
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f4da.png" alt="" class="ios-emoji w-5 h-5">
+                    </span>
+                    <div>
+                        <h2 class="font-display text-[16.5px] font-extrabold text-ink leading-tight">Fontes &amp; Seriedade</h2>
+                        <p class="text-[11.5px] font-semibold text-teal-900/75 mt-0.5">Base científica acessível e responsável</p>
+                    </div>
+                </div>
+
+                <p class="text-[13px] text-ink/80 leading-relaxed mb-4">
+                    Cada guia presente na Biblioteca foi estruturado com responsabilidade, traduzindo consensos atuais da ciência e da comunidade autista para uma linguagem clara — sem jamais substituir o acompanhamento clínico individualizado.
+                </p>
+
+                <div class="space-y-2.5">
+                    <div class="flex items-start gap-3 bg-surface rounded-2xl px-4 py-3">
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f9e0.png" alt="" class="ios-emoji w-4 h-4 mt-0.5 shrink-0">
+                        <span class="text-[12.5px] font-medium text-ink/85 leading-relaxed">
+                            <strong>Manuais diagnósticos atuais:</strong> critérios e níveis de suporte baseados no DSM-5-TR e na CID-11.
+                        </span>
+                    </div>
+                    <div class="flex items-start gap-3 bg-surface rounded-2xl px-4 py-3">
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f4a1.png" alt="" class="ios-emoji w-4 h-4 mt-0.5 shrink-0">
+                        <span class="text-[12.5px] font-medium text-ink/85 leading-relaxed">
+                            <strong>Literatura da neurodiversidade:</strong> conceitos contemporâneos como monotropismo, dupla empatia, masking e burnout autista.
+                        </span>
+                    </div>
+                    <div class="flex items-start gap-3 bg-surface rounded-2xl px-4 py-3">
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/2696-fe0f.png" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f4dc.png';" alt="Legislação" class="ios-emoji w-4 h-4 mt-0.5 shrink-0">
+                        <span class="text-[12.5px] font-medium text-ink/85 leading-relaxed">
+                            <strong>Legislação brasileira:</strong> Lei Berenice Piana (12.764/12), Lei Romeo Mion / CIPTEA (13.977/20) e Lei Brasileira de Inclusão (LBI).
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card 3: Conheça o Luke (Idealizador do App) -->
+            <section class="relative overflow-hidden rounded-[30px] bg-[#FDF0CE] p-6 shadow-card border border-white">
+                <!-- Ondas decorativas sutis combinando com a paleta do app -->
+                <svg class="absolute inset-x-0 bottom-0 w-full h-24 opacity-45 pointer-events-none" viewBox="0 0 200 110" preserveAspectRatio="none">
+                    <path d="M0,45 C55,15 130,75 200,35 L200,110 L0,110 Z" fill="#F9DF9B"/>
+                    <path d="M0,72 C70,45 140,95 200,62 L200,110 L0,110 Z" fill="#F6D275"/>
+                </svg>
+
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center shrink-0">
+                            <svg class="w-8 h-8" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Símbolo do infinito colorido">
+                                <defs>
+                                    <linearGradient id="infinityRainbowAbout" x1="6" y1="12" x2="114" y2="52" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FF7B9C" />
+                                        <stop offset="25%" stop-color="#FFB36B" />
+                                        <stop offset="50%" stop-color="#6CD4B8" />
+                                        <stop offset="75%" stop-color="#70B5F9" />
+                                        <stop offset="100%" stop-color="#A585F7" />
+                                    </linearGradient>
+                                </defs>
+                                <path
+                                    d="M35 48C22.85 48 14 39.94 14 32C14 24.06 22.85 16 35 16C48.5 16 55.5 32 60 32C64.5 32 71.5 48 85 48C97.15 48 106 39.94 106 32C106 24.06 97.15 16 85 16C71.5 16 64.5 32 60 32C55.5 32 48.5 48 35 48Z"
+                                    stroke="url(#infinityRainbowAbout)"
+                                    stroke-width="10"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider text-amber-900/75 mb-0.5">Idealizador do projeto</span>
+                            <h2 class="font-display text-[19px] font-extrabold text-ink leading-tight">Conheça o Luke</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-[13.5px] text-ink/85 leading-relaxed mb-3">
+                        O <strong>BiblioTEA</strong> foi idealizado e desenvolvido por <strong>Luke Costa</strong>, que tem 27 anos e recebeu o diagnóstico de TEA já na vida adulta. A partir dessa descoberta pessoal, ele percebeu o quanto a falta de informação clara e acessível dificulta o autoconhecimento, o acolhimento familiar e a compreensão da sociedade sobre o espectro.
+                    </p>
+                    <p class="text-[13px] text-ink/80 leading-relaxed mb-4">
+                        Foi dessa vivência — e do desejo genuíno de que outras pessoas encontrem respostas com mais leveza, respeito e representatividade — que surgiu a ideia de criar um aplicativo informativo, visual e feito com cuidado para falar abertamente sobre o mundo TEA.
+                    </p>
+
+                    <p class="text-[12.5px] font-semibold text-amber-950/85 leading-relaxed mb-3.5 text-center sm:text-left">
+                        Quer saber mais? Acompanhe o Luke no Instagram para ficar por dentro de novidades, relatos e conteúdos.
+                    </p>
+
+                    <!-- Botão de Ação: Instagram -->
+                    <div>
+                        <a
+                            href="https://www.instagram.com/alphasadboy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full py-3.5 px-5 rounded-full bg-ink text-white font-bold text-[13px] shadow-pill flex items-center justify-center gap-2.5 tap-scale"
+                        >
+                            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- =========================================================
+             3. BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE ESTILO PILL iOS
+             ========================================================= -->
+        <nav
+            aria-label="Navegação principal"
+            class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 bg-white/95 backdrop-blur-xl px-2.5 py-2 rounded-full shadow-nav border border-white flex items-center gap-1.5"
+        >
+            <!-- Aba 1: Início -->
+            <button
+                id="nav-btn-home"
+                type="button"
+                onclick="switchTab('home')"
+                class="bg-ink text-white px-4 py-2.5 rounded-full flex items-center gap-2 text-[12.5px] font-bold transition-all tap-scale"
+            >
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M11.47 3.841a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.061l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 101.061 1.06l8.69-8.689z" />
+                    <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.432z" />
+                </svg>
+                <span id="nav-label-home">Início</span>
+            </button>
+
+            <!-- Aba 2: Biblioteca TEA -->
+            <button
+                id="nav-btn-library"
+                type="button"
+                onclick="switchTab('library')"
+                class="w-11 h-10 rounded-full flex items-center justify-center gap-2 text-muted hover:text-ink text-[12.5px] font-bold transition-all tap-scale"
+                title="Biblioteca TEA"
+            >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                <span id="nav-label-library" class="hidden">Biblioteca</span>
+            </button>
+
+            <!-- Aba 3: Pausa & Respiração Sensorial -->
+            <button
+                id="nav-btn-calm"
+                type="button"
+                onclick="switchTab('calm')"
+                class="w-11 h-10 rounded-full flex items-center justify-center gap-2 text-muted hover:text-ink text-[12.5px] font-bold transition-all tap-scale"
+                title="Pausa & Calma Sensorial"
+            >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                </svg>
+                <span id="nav-label-calm" class="hidden">Calma</span>
+            </button>
+
+            <!-- Aba 4: Meus Registros -->
+            <button
+                id="nav-btn-records"
+                type="button"
+                onclick="switchTab('records')"
+                class="relative w-11 h-10 rounded-full flex items-center justify-center gap-2 text-muted hover:text-ink text-[12.5px] font-bold transition-all tap-scale"
+                title="Meus registros"
+            >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
+                <span id="nav-label-records" class="hidden">Registros</span>
+                <span id="nav-records-dot" class="hidden absolute top-2 right-2.5 w-2 h-2 rounded-full bg-purple-500"></span>
+            </button>
+
+            <!-- Aba 5: Sobre -->
+            <button
+                id="nav-btn-about"
+                type="button"
+                onclick="switchTab('about')"
+                class="w-11 h-10 rounded-full flex items-center justify-center gap-2 text-muted hover:text-ink text-[12.5px] font-bold transition-all tap-scale"
+                title="Sobre o BiblioTEA"
+            >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+                <span id="nav-label-about" class="hidden">Sobre</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- =========================================================
+         5. MODAL INTERATIVO DE EXPLICAÇÃO TEA (APROFUNDADO & EM ABAS iOS)
+         ========================================================= -->
+    <div id="story-modal" class="hidden fixed inset-0 z-50 flex flex-col justify-end sm:justify-center items-center sm:p-4">
+        <div onclick="closeStory()" class="absolute inset-0 bg-ink/40 backdrop-blur-[4px]"></div>
+        <div id="story-card-box" class="relative z-10 w-full max-w-lg bg-white rounded-t-[34px] sm:rounded-[34px] p-6 sm:p-7 pb-8 shadow-2xl max-h-[90dvh] overflow-y-auto no-scrollbar">
+            <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
+
+            <!-- Barra superior do Guia -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <span id="story-tag" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold">Guia aprofundado</span>
+                <div class="flex items-center gap-2">
+                    <button
+                        id="story-bookmark-btn"
+                        type="button"
+                        onclick="toggleCurrentStoryBookmark()"
+                        class="hidden px-3.5 py-1.5 rounded-full bg-surface text-[11.5px] font-bold text-ink/80 items-center gap-1.5 tap-scale"
+                    >
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f516.png" alt="" class="ios-emoji w-3.5 h-3.5">
+                        <span id="story-bookmark-label">Salvar</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="closeStory()"
+                        class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-ink/70 font-bold tap-scale"
+                    >
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Título do Guia -->
+            <div class="flex items-center gap-3.5 mb-4">
+                <div id="story-emoji-box" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"></div>
+                <div>
+                    <h3 id="story-title" class="font-display text-[20px] font-extrabold text-ink leading-snug"></h3>
+                    <p id="story-subtitle" class="text-[12px] font-semibold text-muted mt-0.5"></p>
+                </div>
+            </div>
+
+            <!-- Segmented Control Estilo iOS para explorar o tema sem parede de texto -->
+            <div class="bg-surface p-1.5 rounded-2xl grid grid-cols-3 gap-1.5 mb-5">
+                <button
+                    id="story-tab-btn-overview"
+                    type="button"
+                    onclick="switchStoryTab('overview')"
+                    class="py-2 px-2.5 rounded-xl bg-white text-ink shadow-sm text-[12px] font-extrabold transition-all tap-scale"
+                >
+                    Entenda
+                </button>
+                <button
+                    id="story-tab-btn-daily"
+                    type="button"
+                    onclick="switchStoryTab('daily')"
+                    class="py-2 px-2.5 rounded-xl text-muted hover:text-ink text-[12px] font-bold transition-all tap-scale"
+                >
+                    No dia a dia
+                </button>
+                <button
+                    id="story-tab-btn-support"
+                    type="button"
+                    onclick="switchStoryTab('support')"
+                    class="py-2 px-2.5 rounded-xl text-muted hover:text-ink text-[12px] font-bold transition-all tap-scale"
+                >
+                    Acolhimento
+                </button>
+            </div>
+
+            <!-- ABA 1: ENTENDA (Explicação encorpada + Base Neurobiológica/Conceitual) -->
+            <div id="story-panel-overview" class="space-y-4 mb-6">
+                <p id="story-body" class="text-[14px] text-ink/85 leading-relaxed"></p>
+                <p id="story-body-extra" class="text-[13.5px] text-ink/75 leading-relaxed"></p>
+
+                <div id="story-science-box" class="rounded-2xl p-4 border border-black/5">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f9e0.png" alt="" class="ios-emoji w-4 h-4">
+                        <span class="text-[12px] font-extrabold text-ink">Por que isso acontece?</span>
+                    </div>
+                    <p id="story-science-text" class="text-[12.5px] font-medium text-ink/80 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- ABA 2: NO DIA A DIA (Exemplos concretos e detalhados) -->
+            <div id="story-panel-daily" class="hidden space-y-3 mb-6">
+                <p class="text-[12.5px] font-semibold text-muted px-0.5">
+                    Como isso costuma se manifestar na rotina real:
+                </p>
+                <div id="story-highlights" class="space-y-2.5"></div>
+            </div>
+
+            <!-- ABA 3: ACOLHIMENTO (Como apoiar na prática + O que evitar) -->
+            <div id="story-panel-support" class="hidden space-y-4 mb-6">
+                <div class="rounded-2xl bg-[#D1F2EA]/55 p-4 border border-teal-900/5">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/2705.png" alt="" class="ios-emoji w-4 h-4">
+                        <span class="text-[12.5px] font-extrabold text-ink">Boas práticas de acolhimento</span>
+                    </div>
+                    <div id="story-do-list" class="space-y-2"></div>
+                </div>
+
+                <div class="rounded-2xl bg-[#FADCEB]/55 p-4 border border-pink-900/5">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/1f6ab.png" alt="" class="ios-emoji w-4 h-4">
+                        <span class="text-[12.5px] font-extrabold text-ink">O que evitar</span>
+                    </div>
+                    <div id="story-avoid-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Rodapé com navegação rápida entre abas ou conclusão -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button
+                    id="story-next-tab-btn"
+                    type="button"
+                    onclick="advanceStoryTab()"
+                    class="py-3.5 px-4 rounded-full bg-surface text-ink font-bold text-[13px] tap-scale"
+                >
+                    Ver exemplos →
+                </button>
+                <button
+                    type="button"
+                    onclick="closeStory()"
+                    class="py-3.5 px-4 rounded-full bg-ink text-white font-semibold text-[13.5px] tap-scale"
+                >
+                    Concluir leitura
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         6. BOTTOM SHEET DE NOTA & SUGESTÕES RÁPIDAS
+         ========================================================= -->
+    <div id="note-modal" class="hidden fixed inset-0 z-50 flex flex-col justify-end sm:justify-center items-center sm:p-4">
+        <div onclick="closeNoteSheet()" class="absolute inset-0 bg-ink/40 backdrop-blur-[4px]"></div>
+        <div class="relative z-10 w-full max-w-lg bg-white rounded-t-[34px] sm:rounded-[34px] p-6 pb-8 shadow-2xl max-h-[88dvh] overflow-y-auto no-scrollbar pop-in">
+            <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-[18px] font-extrabold text-ink">Nota &amp; contexto</h3>
+                <button type="button" onclick="closeNoteSheet()" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-ink/70 font-bold tap-scale">✕</button>
+            </div>
+            <p class="text-[12.5px] text-muted mb-3">Selecione sugestões rápidas ou escreva o que precisar:</p>
+            <div id="note-suggestions-grid" class="flex flex-wrap gap-2 mb-4"></div>
+            <textarea
+                id="quick-note-input"
+                rows="3"
+                placeholder="Ex: luz muito forte no mercado, mas consegui descansar depois..."
+                class="w-full rounded-2xl bg-surface p-4 text-[13.5px] text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-purple-300 mb-4"
+            ></textarea>
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="clearNoteDraft()" class="px-5 py-3.5 rounded-full bg-surface text-ink/80 font-bold text-[13px] tap-scale">
+                    Limpar
+                </button>
+                <button type="button" onclick="saveQuickNote()" class="flex-1 py-3.5 px-6 rounded-full bg-ink text-white font-bold text-[13.5px] shadow-pill tap-scale">
+                    Confirmar nota
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         7. TOAST FLUTUANTE ESTILO iOS
+         ========================================================= -->
+    <div
+        id="ios-toast"
+        role="status"
+        aria-live="polite"
+        class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-3 opacity-0 z-[60] pointer-events-none transition-all duration-300 bg-ink/95 text-white px-6 py-3.5 rounded-full shadow-pill flex items-center gap-2.5 text-[13px] font-bold whitespace-nowrap"
+    >
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="ios-toast-text">Pronto</span>
+    </div>
+
+    <script>
+        // Helper seguro para vibração tátil
+        function safeVibrate(pattern) {
+            try {
+                if (navigator && typeof navigator.vibrate === 'function') {
+                    navigator.vibrate(pattern);
+                }
+            } catch (e) {}
+        }
+
+        function appleEmojiUrl(code) {
+            return 'https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.0.1/img/apple/64/' + code.toLowerCase() + '.png';
+        }
+
+        function loadStoredRecords() {
+            try {
+                const raw = window.localStorage.getItem('bibliotea_registros');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        function persistRecords(list) {
+            try {
+                if (window && window.localStorage) {
+                    window.localStorage.setItem('bibliotea_registros', JSON.stringify(list));
+                }
+            } catch (e) {}
+        }
+
+        const MOOD_OPTIONS = [
+            { id: 'calmo',        label: 'Calmo',          code: '1f60c', fallback: '1f642', bg: '#DCEBF8', ring: '#7FB3E6' },
+            { id: 'curioso',      label: 'Curioso',        code: '1f9d0', fallback: '1f642', bg: '#E8DCFC', ring: '#A98BF0' },
+            { id: 'focado',       label: 'Focado',         code: '1f913', fallback: '1f642', bg: '#D1F2EA', ring: '#5CC6AD' },
+            { id: 'feliz',        label: 'Feliz',          code: '1f60a', fallback: '1f642', bg: '#FDECC8', ring: '#F2C166' },
+            { id: 'neutro',       label: 'Neutro',         code: '1f610', fallback: '1f610', bg: '#E6E9F0', ring: '#A5ACBD' },
+            { id: 'cansado',      label: 'Cansado',        code: '1f634', fallback: '1f62a', bg: '#DCE3F7', ring: '#8EA2DC' },
+            { id: 'ansioso',      label: 'Ansioso',        code: '1f630', fallback: '1f61f', bg: '#FCE6D4', ring: '#EAA26B' },
+            { id: 'sobrecarga',   label: 'Sobrecarga',     code: '1f92f', fallback: '1f635', bg: '#FADCEB', ring: '#E58BB6' },
+            { id: 'hiperfoco',    label: 'Hiperfoco',      code: '26a1',  fallback: '2728',  bg: '#FFF3C4', ring: '#E6C247' },
+            { id: 'grato',        label: 'Grato',          code: '1f970', fallback: '1f60a', bg: '#FFE0EC', ring: '#E88CB0' },
+            { id: 'irritado',     label: 'Irritado',       code: '1f624', fallback: '1f620', bg: '#FFD9D6', ring: '#E27D76' },
+            { id: 'sonolento',    label: 'Sonolento',      code: '1f971', fallback: '1f634', bg: '#E2E8F8', ring: '#98A7D4' }
+        ];
+
+        const NOTE_SUGGESTIONS = [
+            { id: 'luz',       label: 'Luz forte',        code: '1f4a1', fallback: '2728',  bg: '#FDECC8' },
+            { id: 'som',       label: 'Som alto',         code: '1f50a', fallback: '1f3a7', bg: '#DCEBF8' },
+            { id: 'social',    label: 'Bateria baixa',    code: '1f50b', fallback: '1f634', bg: '#E8DCFC' },
+            { id: 'rotina',    label: 'Mudança rotina',   code: '1f4c5', fallback: '1f5d3', bg: '#FCE6D4' },
+            { id: 'textura',   label: 'Textura incômoda', code: '1f9f5', fallback: '1f455', bg: '#FADCEB' },
+            { id: 'stimming',  label: 'Stimming livre',   code: '1f300', fallback: '2728',  bg: '#D1F2EA' },
+            { id: 'silencio',  label: 'Preciso silêncio', code: '1f92b', fallback: '1f3a7', bg: '#E6E9F0' },
+            { id: 'conquista', label: 'Pequena vitória',  code: '1f31f', fallback: '2728',  bg: '#FFF3C4' },
+            { id: 'fome',      label: 'Fome / sede',      code: '1f34e', fallback: '1f964', bg: '#D4F4EC' },
+            { id: 'foco',      label: 'Hiperfoco bom',    code: '1f52d', fallback: '2728',  bg: '#ECE2FE' },
+            { id: 'apoio',     label: 'Pedi apoio',       code: '1f91d', fallback: '1f49c', bg: '#FFE0EC' },
+            { id: 'descanso',  label: 'Pausa feita',      code: '1f6cb', fallback: '1f60c', bg: '#DCE3F7' }
+        ];
+
+        // Conteúdo aprofundado e interativo dos Guias sobre TEA
+        const TEA_STORIES = {
+            espectro: {
+                tag: 'Conceito Fundamental',
+                tagBg: '#FDF0C8',
+                tagText: '#78530D',
+                emoji: '1f308',
+                subtitle: 'Neurodesenvolvimento multidimensional, não uma linha reta',
+                title: 'Por que falamos em Espectro?',
+                body: 'O Transtorno do Espectro Autista (TEA) é uma condição do neurodesenvolvimento — ou seja, uma configuração neurológica que acompanha a pessoa desde o nascimento e molda a forma como ela percebe o mundo, processa estímulos, sente emoções e interage.',
+                bodyExtra: 'Durante muito tempo imaginou-se o autismo como uma régua linear indo do "muito leve" ao "muito severo". Hoje a ciência entende o espectro como uma roda cromática com várias dimensões independentes: comunicação, filtro sensorial, motricidade, função executiva e regulação emocional.',
+                science: 'A neurodiversidade reconhece que cérebros autistas possuem maior conectividade sináptica local em diversas áreas, favorecendo atenção aos detalhes, percepção intensa e pensamento profundo, ao mesmo tempo em que demandam mais energia para filtrar estímulos simultâneos.',
+                highlights: [
+                    'Perfis assimétricos ("spiky profiles"): alguém pode ter vocabulário avançado e trabalhar com tecnologia, mas sentir enorme dificuldade para ir ao supermercado sozinho devido às luzes e ruídos.',
+                    'O suporte é dinâmico: a capacidade funcional flutua conforme o sono, estresse, mudanças inesperadas e exigências do ambiente.',
+                    'Não existe "parecer autista": o espectro abrange pessoas não-verbais, falantes fluentes, crianças, adultos diagnosticados tardiamente, mulheres e idosos.',
+                    'O símbolo do infinito colorido representa essa pluralidade de perfis sem rotular ninguém como incompleto.'
+                ],
+                doList: [
+                    'Pergunte quais adaptações funcionam para aquela pessoa específica, sem generalizar experiências anteriores.',
+                    'Valide dificuldades invisíveis mesmo quando a pessoa aparenta estar "indo super bem" por fora.',
+                    'Enxergue a autonomia assistida (usar fones, roteiros ou pausas) como maturidade e saúde.'
+                ],
+                avoidList: [
+                    'Dizer frases como "você nem parece autista" ou "todo mundo é um pouco autista hoje em dia" — isso invalida os desafios reais.',
+                    'Comparar duas pessoas no espectro cobrando que tenham as mesmas habilidades.'
+                ]
+            },
+            sensorial: {
+                tag: 'Os 8 Sentidos no TEA',
+                tagBg: '#ECE2FE',
+                tagText: '#4F2D8C',
+                emoji: '1f3a7',
+                subtitle: 'Hiper, hipossensibilidade e percepção interna do corpo',
+                title: 'Processamento Sensorial no TEA',
+                body: 'Quando pensamos em sentidos, lembramos de visão, audição, olfato, paladar e tato. No autismo, outros três sistemas são igualmente cruciais: o vestibular (equilíbrio e movimento), a propriocepção (noção do corpo no espaço) e a interocepção (sinais internos como fome, sede, dor, calor e vontade de ir ao banheiro).',
+                bodyExtra: 'Uma mesma pessoa pode ser hipersensível a sons agudos e etiquetas de roupa, mas hipossensível à dor ou à sede — passando horas sem perceber que precisa beber água ou descansar até chegar à exaustão.',
+                science: 'No cérebro neurotípico, o "filtro de habituação" ignora automaticamente o zumbido da geladeira ou a costura da meia após alguns segundos. No cérebro autista, esses estímulos continuam chegando com intensidade total e competindo pela atenção consciente.',
+                highlights: [
+                    'Audição sem filtro seletivo: em uma cafeteria, a voz do amigo, os talheres batendo e a música de fundo podem soar exatamente no mesmo volume.',
+                    'Interocepção alterada: dificuldade de identificar se o incômodo no peito é ansiedade, fome ou cansaço físico.',
+                    'Busca sensorial (hipossensibilidade): gostar de cobertores pesados, abraços firmes, girar ou ouvir a mesma música repetidamente para organizar os sentidos.',
+                    'Efeito cumulativo: pequenos desconfortos acumulados pela manhã podem gerar sobrecarga intensa no fim da tarde.'
+                ],
+                doList: [
+                    'Normalize o uso de abafadores de ruído, fones com cancelamento, bonés, óculos escuros e roupas sem costura.',
+                    'Crie lembretes gentis ou visuais para hidratação, alimentação e pausas sensoriais ao longo do dia.',
+                    'Ofereça um canto com meia-luz e baixo estímulo em festas, escolas ou ambientes de trabalho.'
+                ],
+                avoidList: [
+                    'Forçar exposição brusca ao estímulo doloroso achando que a pessoa "vai acostumar na marra".',
+                    'Minimizar dor física a sons, cheiros ou texturas chamando de exagero.'
+                ]
+            },
+            hiperfoco: {
+                tag: 'Cognição & Bem-Estar',
+                tagBg: '#D4F4EC',
+                tagText: '#14594B',
+                emoji: '1f52d',
+                subtitle: 'Estado de fluxo profundo, domínio técnico e refúgio emocional',
+                title: 'Hiperfoco & Interesses Especiais',
+                body: 'O cérebro autista costuma operar sob um modelo conhecido na literatura científica como Monotropismo: a tendência de direcionar grande parte dos recursos de atenção para poucos canais por vez, porém com profundidade, paixão e riqueza de detalhes extraordinárias.',
+                bodyExtra: 'Enquanto o "hiperfoco" pode ser um mergulho intenso de horas ou semanas em uma tarefa específica, os "interesses especiais" costumam acompanhar a pessoa por meses ou anos (astronomia, trens, biologia, idiomas, jogos, história da arte, catalogação), funcionando como porto seguro emocional.',
+                science: 'Dedicar-se ao interesse especial ativa vias dopaminérgicas e reduz o cortisol (hormônio do estresse). Em dias caóticos, estudar ou falar sobre o tema favorito devolve previsibilidade e reorganiza o sistema nervoso.',
+                highlights: [
+                    'Info-dumping afetuoso: compartilhar dezenas de curiosidades sobre seu tema favorito é uma das formas mais genuínas de uma pessoa autista demonstrar confiança e carinho.',
+                    'Esquecimento fisiológico: durante o fluxo intenso, é comum perder a noção das horas e esquecer de comer ou alongar o corpo.',
+                    'Ponte pedagógica e profissional: usar o interesse especial na escola ou na carreira transforma o aprendizado e gera talentos únicos.',
+                    'Regulação pós-social: meia hora imerso no próprio hobby após um evento social recarrega a bateria mental.'
+                ],
+                doList: [
+                    'Ouça com curiosidade real quando alguém compartilhar seu interesse especial — isso fortalece muito o vínculo.',
+                    'Ajude com alarmes suaves ou lanches por perto quando o foco intenso fizer esquecer das refeições.',
+                    'Integre o tema favorito em rotinas difíceis para torná-las mais leves e motivadoras.'
+                ],
+                avoidList: [
+                    'Usar o interesse especial como chantagem ou retirar o acesso a ele como punição — isso retira uma ferramenta vital de regulação.',
+                    'Zombar de temas considerados "incomuns" ou "infantis" para a idade.'
+                ]
+            },
+            stimming: {
+                tag: 'Autorregulação Corporal',
+                tagBg: '#FDE7D6',
+                tagText: '#7A3E14',
+                emoji: '1f49b',
+                subtitle: 'Movimentos, sons e ritmos que equilibram mente e sentidos',
+                title: 'Stimming (Autoestimulação)',
+                body: 'Stimming vem de "self-stimulatory behavior": movimentos ou estímulos repetitivos como balançar as mãos (flapping), balançar o tronco para frente e para trás, girar objetos, estalar os dedos, enrolar o cabelo, cantarolar ou repetir palavras com sonoridade agradável.',
+                bodyExtra: 'Pessoas neurotípicas também fazem stimming (bater a caneta ou balançar a perna numa fila), mas para pessoas autistas ele tem um papel muito mais profundo: serve para descarregar adrenalina, filtrar excesso de barulho externo, manter o foco e também expressar euforia pura ("happy stims").',
+                science: 'O movimento rítmico e previsível ativa os sistemas proprioceptivo e vestibular, enviando sinais calmantes ao tronco encefálico e ajudando o sistema nervoso autônomo a sair do estado de alerta.',
+                highlights: [
+                    'Stims visuais e táteis: observar rodas girando, alinhar objetos por cor, passar os dedos em tecidos macios ou apertar fidget toys.',
+                    'Stims vocais e auditivos: repetir trechos de músicas, frases de filmes (ecolalia tardia) ou ouvir a mesma faixa dezenas de vezes.',
+                    'Termômetro emocional: perceber uma mudança brusca no ritmo do stimming pode indicar que o ambiente está ficando sobrecarregado.',
+                    'Concentração ativa: mexer em um objeto sensorial com as mãos frequentemente melhora a capacidade de ouvir e absorver uma aula.'
+                ],
+                doList: [
+                    'Permita o movimento livre sempre que for seguro, compreendendo que "mãos quietas" não significa "mente atenta".',
+                    'Tenha opções discretas e confortáveis na mochila (anéis giratórios, bolinhas de silicone, texturas) para locais públicos.',
+                    'Se houver algum stim que machuque (como morder os lábios ou bater a cabeça), busque junto a terapeutas uma alternativa sensorial segura que ofereça a mesma pressão.'
+                ],
+                avoidList: [
+                    'Segurar as mãos da pessoa à força ou repreender movimentos de alegria.',
+                    'Associar o stimming a vergonha social; reprimir a autorregulação acelera crises e exaustão.'
+                ]
+            },
+            suporte: {
+                tag: 'Diagnóstico & Autonomia',
+                tagBg: '#DCEBF8',
+                tagText: '#1E4E79',
+                emoji: '1fa9c',
+                subtitle: 'Como funcionam os Níveis 1, 2 e 3 no DSM-5-TR e CID-11',
+                title: 'Níveis de Suporte no TEA',
+                body: 'Os manuais diagnósticos atuais classificam o TEA em três níveis de suporte (Nível 1: exige apoio; Nível 2: exige apoio substancial; Nível 3: exige apoio muito substancial). Essa divisão não mede inteligência, afeto ou valor humano, e sim o grau de adaptação ambiental e auxílio prático necessários.',
+                bodyExtra: 'Um erro muito comum é traduzir Nível 1 como "autismo tão leve que não precisa de ajuda" e Nível 3 como "incapaz de aprender". Na realidade, pessoas Nível 1 enfrentam alto risco de ansiedade, depressão e burnout quando seu suporte é negado, enquanto pessoas Nível 3 desenvolvem enorme autonomia quando têm acesso a comunicação alternativa e terapias adequadas.',
+                science: 'Os níveis são uma fotografia clínica do momento atual e podem mudar ao longo da vida: com amadurecimento, ambiente acolhedor e ferramentas certas, a necessidade de suporte pode diminuir — ou aumentar temporariamente em fases de luto, doença ou grandes transições.',
+                highlights: [
+                    'Nível 1 de suporte: geralmente comunica-se verbalmente, mas enfrenta desgaste intenso em interações sociais prolongadas, mudanças bruscas, organização prática e filtros sensoriais.',
+                    'Nível 2 de suporte: desafios mais visíveis na comunicação verbal e não-verbal, necessidade frequente de mediação, previsibilidade estruturada e acomodações sensoriais diárias.',
+                    'Nível 3 de suporte: pode ser não-verbal ou minimamente verbal, beneficiando-se intensamente de CAA (Comunicação Alternativa), apoio constante nas atividades de vida diária e proteção sensorial.',
+                    'Direitos iguais: em todos os níveis, a pessoa está amparada integralmente pelas leis de proteção à pessoa com TEA.'
+                ],
+                doList: [
+                    'Ofereça o suporte necessário sem infantilizar adolescentes ou adultos autistas de nenhum nível.',
+                    'Presuma competência: mesmo quem não fala compreende o ambiente e merece que conversem diretamente com ele, não apenas sobre ele.',
+                    'Reavalie as adaptações periodicamente conforme novas fases escolares, familiares ou profissionais.'
+                ],
+                avoidList: [
+                    'Usar rótulos ultrapassados como "alto funcionamento" (que apaga lutas reais) ou "baixo funcionamento" (que apaga capacidades reais).',
+                    'Retirar acomodações assim que a pessoa começa a ficar bem — muitas vezes ela está bem justamente porque o suporte está funcionando!'
+                ]
+            },
+            crises: {
+                tag: 'Urgência Sensorial',
+                tagBg: '#FADCEB',
+                tagText: '#7A2350',
+                emoji: '1fac2',
+                subtitle: 'Diferença entre sobrecarga externa, desligamento e birra',
+                title: 'Meltdown e Shutdown',
+                body: 'Quando o cérebro autista recebe mais estímulos, cobranças sociais ou quebras de rotina do que consegue processar, ocorre um "curto-circuito" protetor do sistema nervoso autônomo. Isso não é escolha consciente, manipulação nem birra (já que a birra busca um objetivo e cessa quando atendida; a crise continua mesmo sem plateia).',
+                bodyExtra: 'Essa sobrecarga aguda costuma seguir dois caminhos involuntários: o Meltdown (resposta de luta/fuga para fora) ou o Shutdown (resposta de congelamento/economia de energia para dentro). Ambos costumam ser precedidos por sinais sutis como irritabilidade, cobrir ouvidos ou dificuldade para encontrar palavras.',
+                science: 'Sob hiperestimulação extrema, a amígdala cerebral assume o comando de emergência e reduz temporariamente a atividade do córtex pré-frontal responsável pela fala, planejamento e autocontrole motor.',
+                highlights: [
+                    'Meltdown (transbordamento): choro intenso, gritos, respiração acelerada, necessidade urgente de sair do local ou movimentos bruscos involuntários.',
+                    'Shutdown (desligamento): corpo pesado ou imóvel, olhar distante, incapacidade temporária de responder perguntas simples, sonolência súbita e retração.',
+                    'Ressaca pós-crise: após a tempestade neurológica, a pessoa pode levar horas ou até o dia seguinte inteiro para recuperar energia física e emocional.',
+                    'Prevenção pelo "balde sensorial": pequenas pausas antes de o balde transbordar evitam a maioria das crises.'
+                ],
+                doList: [
+                    'Diminua imediatamente os estímulos: apague luzes fortes, afaste curiosos, desligue TV/música e ofereça silêncio.',
+                    'Use frases curtíssimas e calmas ("Estou aqui", "Você está seguro") ou apenas sinalize sem exigir resposta verbal.',
+                    'Após a crise passar, ofereça água, cobertor ou escuridão e acolha sem cobrar pedidos de desculpas pelo colapso.'
+                ],
+                avoidList: [
+                    'Fazer dezenas de perguntas ("O que houve? Fala comigo! Olha pra mim!"), pois processar a fala piora a sobrecarga.',
+                    'Ameaçar, gritar ou segurar fisicamente a pessoa (exceto em risco real de acidente físico).'
+                ]
+            },
+            masking: {
+                tag: 'Saúde Mental',
+                tagBg: '#ECE2FE',
+                tagText: '#4F2D8C',
+                emoji: '1f3ad',
+                subtitle: 'O custo invisível de camuflar quem se é para pertencer',
+                title: 'Masking (Camuflagem Social)',
+                body: 'Masking é o conjunto de estratégias — conscientes ou aprendidas automaticamente desde a infância — que muitas pessoas autistas usam para ocultar seus traços naturais e imitar comportamentos neurotípicos a fim de evitar rejeição, bullying ou julgamentos.',
+                bodyExtra: 'Isso inclui forçar contato visual mesmo sentindo desconforto físico (ou olhar para a sobrancelha do interlocutor para disfarçar), ensaiar conversas inteiras mentalmente antes de falar, copiar expressões faciais e entonações de colegas e esconder movimentos de stimming embaixo da mesa.',
+                science: 'Enquanto a interação social neurotípica ocorre de modo intuitivo, o masking exige processamento manual contínuo no córtex pré-frontal — como rodar um programa pesadíssimo em segundo plano o dia inteiro, esgotando a glicose e a energia mental.',
+                highlights: [
+                    'Efeito "panela de pressão": a criança ou adulto passa o dia inteiro impecável na escola/trabalho e desaba em crise assim que chega na segurança de casa.',
+                    'Diagnóstico tardio em mulheres e minorias: pela pressão social para serem discretas e prestativas, muitas meninas camuflam intensamente e só recebem diagnóstico na vida adulta.',
+                    'Confusão de identidade: após anos copiando papéis sociais, a pessoa pode ter dificuldade de saber do que realmente gosta quando está sozinha.',
+                    'Unmasking gradual: aprender a tirar a máscara em espaços seguros devolve vitalidade e autenticidade.'
+                ],
+                doList: [
+                    'Crie ambientes onde ninguém seja julgado por usar fones, não olhar nos olhos ou precisar sair mais cedo.',
+                    'Acredite no relato interno da pessoa, e não apenas na aparência calma que ela sustenta em público.',
+                    'Celebre momentos em que a pessoa se sente confortável para expressar seus interesses e movimentos naturais.'
+                ],
+                avoidList: [
+                    'Elogiar o sofrimento silencioso ("Que ótimo que hoje você nem mexeu as mãos e olhou nos olhos o tempo todo!").',
+                    'Duvidar do diagnóstico porque a pessoa sabe manter uma conversa social roteirizada.'
+                ]
+            },
+            comunicacao: {
+                tag: 'Linguagem & Conexão',
+                tagBg: '#D1F2EA',
+                tagText: '#14594B',
+                emoji: '1f4ac',
+                subtitle: 'Dupla empatia, literalidade, ecolalia e CAA',
+                title: 'Comunicação, Fala e CAA',
+                body: 'Comunicação é muito mais ampla do que fala oral! Cerca de um quarto a um terço das pessoas no espectro são não-verbais ou minimamente verbais, e mesmo pessoas autistas altamente articuladas processam a linguagem de maneira própria, priorizando precisão, honestidade e clareza em vez de subtextos sociais.',
+                bodyExtra: 'O sociólogo autista Damian Milton formulou o "Problema da Dupla Empatia": falhas de comunicação entre autistas e não-autistas não são um defeito unilateral da pessoa autista, mas uma diferença mútua entre dois estilos comunicativos (assim como dois idiomas culturais distintos).',
+                science: 'Sob sobrecarga ou ansiedade intensa, áreas motoras da fala (como a área de Broca) podem sofrer bloqueio temporário — o chamado mutismo situacional ou perda temporária de fala — mesmo em quem conversa fluentemente no cotidiano.',
+                highlights: [
+                    'CAA (Comunicação Aumentativa e Alternativa): pranchas de símbolos, cartões ou apps de voz no tablet NÃO atrasam a fala; pelo contrário, reduzem a frustração e estimulam a linguagem.',
+                    'Literalidade: expressões vagas como "daqui a pouco", sarcasmos sutis ou perguntas indiretas ("Você não quer guardar a louça?") podem ser interpretadas ao pé da letra.',
+                    'Ecolalia funcional: repetir frases ouvidas na hora ou de desenhos animados muitas vezes tem intenção comunicativa real (ex: repetir uma fala de despedida para dizer que quer ir embora).',
+                    'Tempo de processamento auditivo: alguns segundos extras de silêncio após uma pergunta fazem toda a diferença para elaborar a resposta.'
+                ],
+                doList: [
+                    'Seja claro, gentil e específico: prefira "Vamos sair às 14h30" em vez de "Já já a gente vai".',
+                    'Ofereça alternativas escritas (mensagem de texto, bilhetes, apps de CAA) quando falar parecer cansativo ou difícil.',
+                    'Aguarde de 5 a 10 segundos com paciência após fazer uma pergunta antes de repeti-la com outras palavras.'
+                ],
+                avoidList: [
+                    'Interromper, completar impacientemente as frases da pessoa ou retirar seu tablet/prancha de CAA.',
+                    'Usar indiretas passivo-agressivas esperando que a pessoa "adivinhe nas entrelinhas".'
+                ]
+            },
+            alimentar: {
+                tag: 'Sensorial & Nutrição',
+                tagBg: '#FCE6D4',
+                tagText: '#7A3E14',
+                emoji: '1f353',
+                subtitle: 'Texturas, previsibilidade e respeito aos alimentos seguros',
+                title: 'Seletividade Alimentar no TEA',
+                body: 'Comer é uma das experiências sensoriais mais complexas que existem: envolve simultaneamente cheiro intenso, temperatura, cor, barulho ao mastigar e texturas que mudam dentro da boca em poucos segundos. Por isso, a seletividade alimentar no TEA tem base sensorial e motora oral real.',
+                bodyExtra: 'Muitas pessoas autistas têm uma lista restrita de "alimentos seguros" (safe foods). Produtos industrializados ou carboidratos secos costumam aparecer bastante por um motivo lógico: um biscoito de determinada marca tem sempre a mesma crocância e sabor, enquanto duas uvas da mesma bandeja podem ser uma doce/firme e a outra azeda/mole.',
+                science: 'A hipersensibilidade tátil oral e olfativa pode acionar o reflexo de náusea de forma involuntária diante de texturas viscosas, grumos ou alimentos misturados no prato, podendo coexistir com o TARE (Transtorno Alimentar Restritivo Evitativo).',
+                highlights: [
+                    'Regra de separação visual: alimentos que encostam uns nos outros ou molhos que alteram a textura crocante podem inviabilizar a refeição.',
+                    'Fadiga alimentar (food jag): comer o mesmo prato favorito todos os dias por meses e, de repente, enjoar completamente dele.',
+                    'Ambiente da mesa: cheiros fortes na cozinha, barulho de mastigação alheia (misofonia) e cobranças aumentam a tensão.',
+                    'Terapia alimentar respeitosa: explorar o alimento primeiro com os olhos, olfato e toque nas mãos, sem obrigação imediata de engolir.'
+                ],
+                doList: [
+                    'Garanta sempre pelo menos um "alimento seguro" disponível na refeição para que a pessoa não passe fome.',
+                    'Use pratos com divisórias ou sirva molhos e acompanhamentos em potinhos separados.',
+                    'Apresente alimentos novos em porções minúsculas ao lado do prato, com zero pressão e clima leve.'
+                ],
+                avoidList: [
+                    'Esconder legumes batidos ou trocar marcas escondido — quebrar a confiança pode fazer a pessoa perder até o alimento seguro que já aceitava.',
+                    'Deixar a pessoa de castigo na mesa ou usar chantagem ("só levanta quando raspar o prato").'
+                ]
+            },
+            rotina: {
+                tag: 'Previsibilidade & Calma',
+                tagBg: '#FDF0C8',
+                tagText: '#78530D',
+                emoji: '1f4c5',
+                subtitle: 'Por que saber o que vem depois economiza tanta energia',
+                title: 'Rotina, Previsibilidade e Transições',
+                body: 'Para quem vive em um mundo sensorial e social intenso, a rotina não é "teimosia" nem rigidez vazia: ela funciona como um mapa seguro. Saber o que vai acontecer, em que ordem, onde e com quem libera espaço mental para aprender, trabalhar e relaxar.',
+                bodyExtra: 'Além de grandes mudanças (como viajar ou mudar de escola), pequenas microtransições diárias — parar o que está fazendo para tomar banho, sair da cama para o frio, trocar de sala — exigem que o cérebro desmonte um contexto inteiro e construa outro do zero.',
+                science: 'A dificuldade com imprevistos liga-se à flexibilidade cognitiva e à "teoria do cérebro preditivo": quando uma previsão falha abruptamente, o sistema nervoso dispara um sinal de erro e alerta ansioso até reconstruir um novo plano.',
+                highlights: [
+                    'Avisos de contagem regressiva: sinalizar "faltam 15 minutos e depois 5 minutos" prepara o cérebro para encerrar uma atividade sem susto.',
+                    'Antecipação visual: ver fotos do consultório médico, cardápio do restaurante ou trajeto no mapa antes de sair reduz drasticamente a ansiedade.',
+                    'Rituais reguladores: seguir sempre a mesma sequência matinal ou noturna traz conforto imediato após dias difíceis.',
+                    'Plano B combinado antes: explicar previamente "se chover, faremos X em vez de Y" transforma o imprevisto em uma opção já conhecida.'
+                ],
+                doList: [
+                    'Use quadros visuais, checklists ou calendários compartilhados para tornar o dia concreto e visível.',
+                    'Comunique mudanças de planos assim que souber delas, explicando o motivo de forma honesta e o novo passo a passo.',
+                    'Permita objetos de transição (levar um item familiar ou fone favorito) ao ir para ambientes novos.'
+                ],
+                avoidList: [
+                    'Fazer festas-surpresa barulhentas ou mudar planos importantes em cima da hora sem necessidade.',
+                    'Interromper abruptamente uma atividade de foco exigindo troca instantânea em 10 segundos.'
+                ]
+            },
+            empatia: {
+                tag: 'Afeto & Vínculos',
+                tagBg: '#FADCEB',
+                tagText: '#7A2350',
+                emoji: '1f49c',
+                subtitle: 'Hiperempatia, alexitimia e as linguagens autistas do amor',
+                title: 'Empatia e Expressão de Afeto',
+                body: 'Um dos mitos mais injustos sobre o autismo é a ideia de frieza ou falta de empatia. Pesquisas contemporâneas diferenciam a empatia cognitiva (adivinhar o que o outro sente apenas por microexpressões faciais sutis) da empatia afetiva (importar-se profundamente e sentir na pele a dor ou alegria alheia).',
+                bodyExtra: 'Muitas pessoas no espectro vivenciam, na verdade, a hiperempatia: absorvem a tristeza ou tensão de um ambiente de forma tão avassaladora que ficam paralisadas sem saber como reagir socialmente — o que por fora pode ser mal interpretado como indiferença.',
+                science: 'Cerca de metade das pessoas autistas também apresenta algum grau de Alexitimia: dificuldade neurológica de traduzir sensações corporais difusas em nomes exatos de emoções, o que não diminui em nada a intensidade do sentimento.',
+                highlights: [
+                    'Parallel Play (companhia paralela): estar na mesma sala cada um fazendo sua atividade em silêncio confortável, sem pressão para conversar o tempo todo.',
+                    'Pebbling ("presentear pedrinhas"): enviar um link, meme, música ou objeto curioso dizendo "vi isso e lembrei de você".',
+                    'Cuidado prático e lealdade: demonstrar amor resolvendo um problema concreto, lembrando detalhes do que você gosta ou defendendo causas justas.',
+                    'Expressão facial própria: um rosto neutro ou sério frequentemente significa apenas concentração ou relaxamento, não raiva.'
+                ],
+                doList: [
+                    'Comunique seus sentimentos com palavras claras ("Estou triste pelo trabalho, não é com você; um abraço me ajudaria").',
+                    'Valorize as linguagens autênticas de carinho, como companhia silenciosa, ajuda prática e partilha de curiosidades.',
+                    'Respeite o jeito de cada um demonstrar alegria — nem todo mundo sorri para fotos ou pula em festas.'
+                ],
+                avoidList: [
+                    'Esperar que a pessoa adivinhe por que você está chateado(a) apenas por suspiros ou olhares.',
+                    'Interpretar tom de voz direto ou rosto neutro como falta de educação ou desamor.'
+                ]
+            },
+            burnout: {
+                tag: 'Esgotamento & Cuidado',
+                tagBg: '#FCE6D4',
+                tagText: '#7A3E14',
+                emoji: '1faab',
+                subtitle: 'Quando meses ou anos de sobrecarga pedem pausa real',
+                title: 'Burnout Autista',
+                body: 'O Burnout Autista é uma síndrome de esgotamento físico, mental e emocional profundo causada pelo acúmulo prolongado de estresse sensorial, masking constante e demandas sociais que superam os suportes disponíveis. Ele dura pelo menos três meses e difere da depressão comum (embora possam coexistir).',
+                bodyExtra: 'Diferente da depressão — onde muitas vezes recomenda-se ativação comportamental e sair mais de casa —, forçar socialização e novos estímulos durante um burnout autista costuma piorar o quadro, pois o sistema nervoso precisa justamente de redução drástica de carga.',
+                science: 'A sobrecarga crônica do eixo hipotálamo-hipófise-adrenal mantém o organismo em exaustão fisiológica, reduzindo temporariamente reservas executivas, tolerância sensorial e até acesso fluido à fala.',
+                highlights: [
+                    'Perda temporária de habilidades (skill regression): tarefas que antes pareciam fáceis — cozinhar, dirigir, responder mensagens, socializar — tornam-se exaustivas.',
+                    'Sensibilidade amplificada: luzes, sons e toques que antes eram toleráveis passam a doer muito mais rápido.',
+                    'Crises mais frequentes: limiar curtíssimo para meltdowns ou shutdowns diante de pequenos imprevistos.',
+                    'Recuperação possível: com descanso sensorial, redução de cobranças e abandono do masking, as habilidades retornam gradualmente.'
+                ],
+                doList: [
+                    'Reduza demandas não essenciais, simplifique refeições e priorize descanso sem culpa.',
+                    'Permita maior imersão nos interesses especiais, silêncio, meia-luz e uso livre de recursos sensoriais.',
+                    'Busque profissionais que conheçam a diferença entre depressão clínica e burnout autista.'
+                ],
+                avoidList: [
+                    'Cobrar "força de vontade" ou dizer "antes você conseguia fazer isso tranquilamente!".',
+                    'Lotar a agenda de compromissos sociais achando que agitação vai "animar" quem está sensorialmente esgotado.'
+                ]
+            },
+            executiva: {
+                tag: 'Organização & Rotina',
+                tagBg: '#DCEBF8',
+                tagText: '#1E4E79',
+                emoji: '1f9e9',
+                subtitle: 'Planejamento, memória de trabalho e a inércia autista',
+                title: 'Função Executiva & Inércia',
+                body: 'Funções executivas são o "maestro" do cérebro: habilidades responsáveis por iniciar uma tarefa, dividir objetivos grandes em etapas menores, gerenciar o tempo, alternar o foco e manter informações temporárias na memória de trabalho.',
+                bodyExtra: 'No TEA (e ainda mais quando associado ao TDAH, a chamada dupla condição AuDHD), é muito comum vivenciar a "Inércia Autista": assim como na física, um corpo em repouso tende a permanecer travado para começar algo, e um corpo em foco profundo tem grande dificuldade de parar.',
+                science: 'Quando uma instrução é ampla demais ("arrume seu quarto" ou "organize o relatório"), o cérebro enxerga dezenas de microdecisões simultâneas sem hierarquia automática, gerando paralisia por sobrecarga de escolhas.',
+                highlights: [
+                    'Paralisia de início: querer muito tomar banho ou estudar, sentir culpa por não levantar, mas o corpo simplesmente não conseguir dar o primeiro passo.',
+                    'Memória de trabalho visual: esquecer instruções longas faladas rapidamente, mas funcionar super bem quando a lista está escrita.',
+                    'Fadiga de decisão: gastar tanta energia escolhendo roupa ou o que almoçar que sobra menos disposição para o resto da tarde.',
+                    'Body doubling (dupla presença): conseguir destravar tarefas facilmente apenas por ter alguém calmo trabalhando ao lado.'
+                ],
+                doList: [
+                    'Quebre tarefas grandes em microetapas ridiculamente pequenas ("1. Pegar a toalha", "2. Ligar o chuveiro").',
+                    'Reduza decisões repetitivas deixando kits prontos, roupas confortáveis separadas e listas visuais fixas.',
+                    'Substitua instruções orais longas por mensagens curtas em tópicos.'
+                ],
+                avoidList: [
+                    'Confundir paralisia executiva com preguiça, desinteresse ou falta de caráter.',
+                    'Despejar cinco pedidos seguidos de uma só vez enquanto a pessoa está concentrada em outra coisa.'
+                ]
+            },
+            direitos: {
+                tag: 'Cidadania no Brasil',
+                tagBg: '#D1F2EA',
+                tagText: '#14594B',
+                emoji: '1fAAA',
+                subtitle: 'Lei Berenice Piana, CIPTEA e símbolos de identificação',
+                title: 'Direitos, Leis e CIPTEA',
+                body: 'No Brasil, a Lei nº 12.764/2012 (Lei Berenice Piana) reconhece legalmente a pessoa com Transtorno do Espectro Autista como pessoa com deficiência para todos os efeitos legais, garantindo acesso integral às políticas de inclusão, saúde, educação e trabalho da Lei Brasileira de Inclusão (LBI).',
+                bodyExtra: 'Além disso, a Lei Romeo Mion (Lei nº 13.977/2020) criou a CIPTEA — Carteira de Identificação da Pessoa com Transtorno do Espectro Autista — emitida gratuitamente por órgãos estaduais e municipais para facilitar a comprovação e o atendimento prioritário sem constrangimentos.',
+                science: 'Políticas públicas e adaptações razoáveis baseiam-se no Modelo Social da Deficiência: muitas barreiras deixam de incapacitar quando a sociedade oferece filas adaptadas, profissionais capacitados e acessibilidade sensorial.',
+                highlights: [
+                    'Atendimento prioritário: direito a filas preferenciais e vagas reservadas de estacionamento (mediante credencial oficial) em órgãos públicos e estabelecimentos privados.',
+                    'Educação inclusiva: direito à matrícula em escola regular sem cobrança de taxa extra e, quando comprovada a necessidade, profissional de apoio escolar.',
+                    'Saúde e terapias: cobertura obrigatória pelos planos de saúde e atendimento multiprofissional pelo SUS sem limite arbitrário de sessões prescritas.',
+                    'Cordões de identificação: o cordão de girassol (deficiências ocultas) e os cordões com infinito colorido ou quebra-cabeça sinalizam necessidade de compreensão e suporte, sendo opcionais.'
+                ],
+                doList: [
+                    'Solicite a CIPTEA digital ou física junto à secretaria estadual/municipal do seu estado tendo o laudo médico com CID (F84.0 / 6A02).',
+                    'Tenha foto do laudo e da CIPTEA salva no celular para situações emergenciais ou viagens.',
+                    'Lembre-se de que o cordão é um facilitador visual opcional — o direito existe independentemente de estar usando o cordão.'
+                ],
+                avoidList: [
+                    'Questionar alguém na fila prioritária por "não aparentar deficiência física visível".',
+                    'Aceitar negativa de matrícula escolar ou cobrança de mensalidade diferenciada por conta do diagnóstico (prática ilegal).'
+                ]
+            }
+        };
+
+        // Categorias e Cards da Página 2: Biblioteca TEA (estética pastel inspirada na referência)
+        const LIBRARY_CATEGORIES = [
+            { id: 'todos',     label: 'Todos',           emoji: '2728' },
+            { id: 'essencial', label: 'Essencial',       emoji: '1f308' },
+            { id: 'sensorial', label: 'Sensorial',       emoji: '1f3a7' },
+            { id: 'social',    label: 'Social & Rotina', emoji: '1f4ac' },
+            { id: 'salvos',    label: 'Salvos',          emoji: '1f516' }
+        ];
+
+        const LIBRARY_CARDS = [
+            {
+                storyKey: 'espectro',
+                category: 'essencial',
+                title: 'O que é o Espectro?',
+                desc: 'Por que o TEA não é uma linha do leve ao grave, mas um perfil multidimensional único em cada pessoa.',
+                readTime: '3 min',
+                emoji: '1f308',
+                bg: '#FDF0C8',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'suporte',
+                category: 'essencial',
+                title: 'Níveis de Suporte (1, 2 e 3)',
+                desc: 'Entenda a classificação diagnóstica atual, por que o suporte flutua e como promover autonomia real.',
+                readTime: '3 min',
+                emoji: '1fa9c',
+                bg: '#DCEBF8',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'sensorial',
+                category: 'sensorial',
+                title: 'Os 8 Sentidos no TEA',
+                desc: 'Além da audição e visão: propriocepção, interocepção, hipersensibilidade e sobrecarga cumulativa.',
+                readTime: '4 min',
+                emoji: '1f3a7',
+                bg: '#ECE2FE',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'crises',
+                category: 'sensorial',
+                title: 'Meltdown & Shutdown',
+                desc: 'O que acontece no cérebro durante o transbordamento ou desligamento sensorial e como acolher.',
+                readTime: '3 min',
+                emoji: '1fac2',
+                bg: '#FADCEB',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'stimming',
+                category: 'sensorial',
+                title: 'Stimming & Regulação',
+                desc: 'A ciência por trás dos movimentos e sons repetitivos que acalmam e expressam alegria intensa.',
+                readTime: '3 min',
+                emoji: '1f49b',
+                bg: '#FDE7D6',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'masking',
+                category: 'social',
+                title: 'Masking (Camuflagem)',
+                desc: 'O esforço invisível de esconder traços autistas, diagnóstico tardio e como criar espaços seguros.',
+                readTime: '3 min',
+                emoji: '1f3ad',
+                bg: '#ECE2FE',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'burnout',
+                category: 'sensorial',
+                title: 'Burnout Autista',
+                desc: 'Como identificar o esgotamento crônico, a perda temporária de habilidades e o caminho de recuperação.',
+                readTime: '3 min',
+                emoji: '1faab',
+                bg: '#FCE6D4',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'comunicacao',
+                category: 'social',
+                title: 'Comunicação, Fala & CAA',
+                desc: 'Teoria da dupla empatia, literalidade, ecolalia funcional, mutismo situacional e comunicação alternativa.',
+                readTime: '4 min',
+                emoji: '1f4ac',
+                bg: '#D1F2EA',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'hiperfoco',
+                category: 'essencial',
+                title: 'Hiperfoco & Monotropismo',
+                desc: 'Por que interesses profundos geram bem-estar dopaminérgico, conexão afetiva e talentos notáveis.',
+                readTime: '3 min',
+                emoji: '1f52d',
+                bg: '#D4F4EC',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'executiva',
+                category: 'social',
+                title: 'Função Executiva & Inércia',
+                desc: 'Dificuldade para iniciar tarefas, paralisia de escolha e estratégias visuais práticas para o cotidiano.',
+                readTime: '3 min',
+                emoji: '1f9e9',
+                bg: '#DCEBF8',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'alimentar',
+                category: 'sensorial',
+                title: 'Seletividade Alimentar',
+                desc: 'Sensibilidade oral, previsibilidade dos "alimentos seguros" e como expandir o cardápio sem traumas.',
+                readTime: '3 min',
+                emoji: '1f353',
+                bg: '#FCE6D4',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'rotina',
+                category: 'social',
+                title: 'Rotina & Microtransições',
+                desc: 'Como a previsibilidade poupa energia mental e técnicas gentis para lidar com imprevistos.',
+                readTime: '3 min',
+                emoji: '1f4c5',
+                bg: '#FDF0C8',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'empatia',
+                category: 'essencial',
+                title: 'Empatia & Afeto no TEA',
+                desc: 'Hiperempatia, alexitimia e formas autênticas de demonstrar amor como parallel play e pebbling.',
+                readTime: '3 min',
+                emoji: '1f49c',
+                bg: '#FADCEB',
+                iconBg: '#FFFFFF'
+            },
+            {
+                storyKey: 'direitos',
+                category: 'essencial',
+                title: 'Direitos & CIPTEA',
+                desc: 'Lei Berenice Piana, carteira de identificação gratuita, escola inclusiva, saúde e cordões de apoio.',
+                readTime: '3 min',
+                emoji: '1faaa',
+                bg: '#D1F2EA',
+                iconBg: '#FFFFFF'
+            }
+        ];
+
+        // Cartas interativas aprofundadas de "Mito ou Verdade?"
+        const MYTH_CARDS = [
+            {
+                statement: '"Toda pessoa autista evita contato físico ou não sente empatia."',
+                isTruth: false,
+                explanation: 'Mito! Muitas pessoas no espectro sentem inclusive hiperempatia e adoram abraços firmes de quem confiam. O que ocorre é sensibilidade a toques surpresa ou formas próprias e sinceras de demonstrar carinho.'
+            },
+            {
+                statement: '"O diagnóstico de autismo pode acontecer na adolescência ou na vida adulta."',
+                isTruth: true,
+                explanation: 'Verdade! Como o TEA é do neurodesenvolvimento, a pessoa sempre foi autista, mas muitas — especialmente mulheres e suporte Nível 1 — passaram anos camuflando traços (masking) até receberem o diagnóstico adulto.'
+            },
+            {
+                statement: '"Usar pranchas ou tablets de Comunicação Alternativa (CAA) impede a criança de falar."',
+                isTruth: false,
+                explanation: 'Mito! Estudos fonoaudiológicos comprovam o oposto: a CAA reduz a frustração comunicativa, fortalece a compreensão simbólica e estimula o desenvolvimento da fala oral quando ela é possível.'
+            },
+            {
+                statement: '"Quem fala bem, estuda e trabalha ainda assim pode precisar de suporte e acomodações."',
+                isTruth: true,
+                explanation: 'Verdade! Ser verbal ou independente em uma área não elimina a sobrecarga sensorial, a fadiga executiva nem o risco de Burnout Autista caso os limites do sistema nervoso sejam ignorados.'
+            },
+            {
+                statement: '"Abafadores de ruído, óculos escuros e pausas silenciosas previnem crises sensoriais."',
+                isTruth: true,
+                explanation: 'Verdade! Como o cérebro autista não descarta facilmente ruídos e luzes de fundo, filtrar o excesso de estímulo preserva energia neurológica e permite conviver com muito mais bem-estar.'
+            },
+            {
+                statement: '"Meltdown (crise sensorial) é a mesma coisa que birra para conseguir o que quer."',
+                isTruth: false,
+                explanation: 'Mito! A birra é intencional e cessa quando o pedido é atendido. O meltdown é uma sobrecarga involuntária do sistema nervoso por excesso de estímulo/estresse e exige calma, segurança e redução sensorial.'
+            }
+        ];
+
+        function loadStoredBookmarks() {
+            try {
+                const raw = window.localStorage.getItem('bibliotea_salvos');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return new Set(parsed);
+                }
+            } catch (e) {}
+            return new Set();
+        }
+
+        function persistBookmarks(setObj) {
+            try {
+                if (window && window.localStorage) {
+                    window.localStorage.setItem('bibliotea_salvos', JSON.stringify(Array.from(setObj)));
+                }
+            } catch (e) {}
+        }
+
+        // Estado da aplicação
+        const selectedMoods = new Set();
+        const activeSuggestions = new Set();
+        const modalDraftSuggestions = new Set();
+        let currentNoteText = '';
+        let savedRecords = loadStoredRecords();
+        let bookmarkedStories = loadStoredBookmarks();
+        let activeTab = 'home';
+        let activeLibraryCategory = 'todos';
+        let librarySearchQuery = '';
+        let currentMythIndex = 0;
+        let currentOpenedStoryKey = null;
+        let currentStoryTab = 'overview';
+        let toastTimer = null;
+
+        // Estado da Página 3: Pausa & Calma Sensorial
+        const CALM_PRESETS = {
+            box: {
+                label: 'Equilíbrio',
+                helper: 'Ritmo uniforme para reorganizar o foco e o corpo.',
+                phases: [
+                    { name: 'Inspire', seconds: 4 },
+                    { name: 'Segure', seconds: 4 },
+                    { name: 'Expire', seconds: 4 },
+                    { name: 'Pausa', seconds: 4 }
+                ]
+            },
+            soft: {
+                label: 'Relaxar',
+                helper: 'Exalação prolongada para desacelerar o sistema nervoso.',
+                phases: [
+                    { name: 'Inspire', seconds: 4 },
+                    { name: 'Segure', seconds: 7 },
+                    { name: 'Expire', seconds: 8 }
+                ]
+            },
+            sensory: {
+                label: 'Sensorial',
+                helper: 'Ciclo curto e leve para momentos de sobrecarga.',
+                phases: [
+                    { name: 'Inspire', seconds: 3 },
+                    { name: 'Pausa', seconds: 3 },
+                    { name: 'Expire', seconds: 3 }
+                ]
+            }
+        };
+        let activeCalmPreset = 'box';
+        let calmPhaseIdx = 0;
+        let calmSecondsLeft = 4;
+        let calmRunning = false;
+        let calmTimer = null;
+        let calmCyclesCompleted = 0;
+
+        // Navegação entre páginas (Início, Biblioteca, Pausa & Calma, Meus Registros)
+        function switchTab(tab) {
+            activeTab = tab;
+            safeVibrate(8);
+
+            const pageHome = document.getElementById('page-home');
+            const pageLib = document.getElementById('page-library');
+            const pageCalm = document.getElementById('page-calm');
+            const pageRecords = document.getElementById('page-records');
+            const pageAbout = document.getElementById('page-about');
+
+            const btnHome = document.getElementById('nav-btn-home');
+            const lblHome = document.getElementById('nav-label-home');
+            const btnLib = document.getElementById('nav-btn-library');
+            const lblLib = document.getElementById('nav-label-library');
+            const btnCalm = document.getElementById('nav-btn-calm');
+            const lblCalm = document.getElementById('nav-label-calm');
+            const btnRecords = document.getElementById('nav-btn-records');
+            const lblRecords = document.getElementById('nav-label-records');
+            const btnAbout = document.getElementById('nav-btn-about');
+            const lblAbout = document.getElementById('nav-label-about');
+
+            pageHome.classList.toggle('hidden', tab !== 'home');
+            pageLib.classList.toggle('hidden', tab !== 'library');
+            pageCalm.classList.toggle('hidden', tab !== 'calm');
+            if (pageRecords) pageRecords.classList.toggle('hidden', tab !== 'records');
+            if (pageAbout) pageAbout.classList.toggle('hidden', tab !== 'about');
+
+            const setNavState = function (btn, lbl, isActive, activeText) {
+                if (!btn || !lbl) return;
+                if (isActive) {
+                    btn.className = 'relative bg-ink text-white px-4 py-2.5 rounded-full flex items-center gap-2 text-[12.5px] font-bold transition-all tap-scale';
+                    lbl.textContent = activeText;
+                    lbl.classList.remove('hidden');
+                } else {
+                    btn.className = 'relative w-11 h-10 rounded-full flex items-center justify-center gap-2 text-muted hover:text-ink text-[12.5px] font-bold transition-all tap-scale';
+                    lbl.classList.add('hidden');
+                }
+            };
+
+            setNavState(btnHome, lblHome, tab === 'home', 'Início');
+            setNavState(btnLib, lblLib, tab === 'library', 'Biblioteca');
+            setNavState(btnCalm, lblCalm, tab === 'calm', 'Calma');
+            setNavState(btnRecords, lblRecords, tab === 'records', 'Registros');
+            setNavState(btnAbout, lblAbout, tab === 'about', 'Sobre');
+
+            if (tab === 'calm') {
+                startCalmLoop();
+            }
+            if (tab === 'records') {
+                renderRecordsPage();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setCalmPreset(presetKey) {
+            if (!CALM_PRESETS[presetKey]) return;
+            activeCalmPreset = presetKey;
+            safeVibrate(8);
+
+            ['box', 'soft', 'sensory'].forEach(function (k) {
+                const btn = document.getElementById('calm-preset-' + k);
+                if (!btn) return;
+                btn.className = k === presetKey
+                    ? 'py-2.5 px-3 rounded-2xl bg-ink text-white text-[12px] font-bold tap-scale'
+                    : 'py-2.5 px-3 rounded-2xl bg-white text-ink/80 text-[12px] font-bold shadow-card tap-scale';
+            });
+
+            document.getElementById('calm-helper-text').textContent = CALM_PRESETS[presetKey].helper;
+            resetCalmSession();
+        }
+
+        function updateCalmVisuals() {
+            const preset = CALM_PRESETS[activeCalmPreset];
+            const phase = preset.phases[calmPhaseIdx % preset.phases.length];
+            document.getElementById('calm-phase-label').textContent = phase.name;
+            document.getElementById('calm-seconds-label').textContent = calmSecondsLeft + 's';
+            document.getElementById('calm-toggle-label').textContent = calmRunning ? 'Pausar' : 'Continuar';
+            document.getElementById('calm-sessions-badge').textContent = calmCyclesCompleted === 1 ? '1 ciclo' : calmCyclesCompleted + ' ciclos';
+
+            ['calm-ring-outer', 'calm-ring-mid', 'calm-core'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('calm-paused', !calmRunning);
+            });
+        }
+
+        function startCalmLoop() {
+            if (calmTimer) clearInterval(calmTimer);
+            calmRunning = true;
+            updateCalmVisuals();
+
+            calmTimer = setInterval(function () {
+                if (!calmRunning || activeTab !== 'calm') return;
+                calmSecondsLeft -= 1;
+                if (calmSecondsLeft <= 0) {
+                    const preset = CALM_PRESETS[activeCalmPreset];
+                    const nextIdx = (calmPhaseIdx + 1) % preset.phases.length;
+                    if (nextIdx === 0) {
+                        calmCyclesCompleted += 1;
+                        safeVibrate(12);
+                    }
+                    calmPhaseIdx = nextIdx;
+                    calmSecondsLeft = preset.phases[calmPhaseIdx].seconds;
+                }
+                updateCalmVisuals();
+            }, 1000);
+        }
+
+        function toggleCalmSession() {
+            calmRunning = !calmRunning;
+            safeVibrate(8);
+            updateCalmVisuals();
+        }
+
+        function resetCalmSession() {
+            const preset = CALM_PRESETS[activeCalmPreset];
+            calmPhaseIdx = 0;
+            calmSecondsLeft = preset.phases[0].seconds;
+            calmRunning = true;
+            updateCalmVisuals();
+        }
+
+        function completeCalmCycle() {
+            calmCyclesCompleted += 1;
+            safeVibrate([10, 25, 10]);
+            updateCalmVisuals();
+            showToast('Ciclo de calma registrado');
+        }
+
+        // Modal Aprofundado de Guias TEA com 3 abas interativas estilo iOS
+        function switchStoryTab(tabId) {
+            currentStoryTab = tabId;
+            safeVibrate(6);
+
+            const tabs = ['overview', 'daily', 'support'];
+            tabs.forEach(function (t) {
+                const btn = document.getElementById('story-tab-btn-' + t);
+                const panel = document.getElementById('story-panel-' + t);
+                if (!btn || !panel) return;
+
+                if (t === tabId) {
+                    btn.className = 'py-2 px-2.5 rounded-xl bg-white text-ink shadow-sm text-[12px] font-extrabold transition-all tap-scale';
+                    panel.classList.remove('hidden');
+                    panel.classList.add('pop-in');
+                } else {
+                    btn.className = 'py-2 px-2.5 rounded-xl text-muted hover:text-ink text-[12px] font-bold transition-all tap-scale';
+                    panel.classList.add('hidden');
+                    panel.classList.remove('pop-in');
+                }
+            });
+
+            const nextBtn = document.getElementById('story-next-tab-btn');
+            if (nextBtn) {
+                if (tabId === 'overview') nextBtn.textContent = 'No dia a dia →';
+                else if (tabId === 'daily') nextBtn.textContent = 'Como acolher →';
+                else nextBtn.textContent = '← Voltar ao início';
+            }
+        }
+
+        function advanceStoryTab() {
+            if (currentStoryTab === 'overview') switchStoryTab('daily');
+            else if (currentStoryTab === 'daily') switchStoryTab('support');
+            else switchStoryTab('overview');
+        }
+
+        function openStory(key) {
+            const data = TEA_STORIES[key];
+            if (!data) return;
+            safeVibrate(8);
+            currentOpenedStoryKey = key;
+
+            const tagEl = document.getElementById('story-tag');
+            tagEl.textContent = data.tag;
+            tagEl.style.backgroundColor = data.tagBg;
+            tagEl.style.color = data.tagText;
+
+            const emojiCode = (data.emoji || '2728').toLowerCase();
+            const emojiBox = document.getElementById('story-emoji-box');
+            emojiBox.style.backgroundColor = data.tagBg;
+            emojiBox.innerHTML = '<img src="' + appleEmojiUrl(emojiCode) + '" onerror="this.onerror=null;this.src=\'' + appleEmojiUrl('2728') + '\';" alt="" class="ios-emoji w-7 h-7">';
+
+            document.getElementById('story-title').textContent = data.title;
+            const subEl = document.getElementById('story-subtitle');
+            if (subEl) subEl.textContent = data.subtitle || '';
+
+            document.getElementById('story-body').textContent = data.body || '';
+            const extraEl = document.getElementById('story-body-extra');
+            if (extraEl) {
+                extraEl.textContent = data.bodyExtra || '';
+                if (data.bodyExtra) extraEl.classList.remove('hidden');
+                else extraEl.classList.add('hidden');
+            }
+
+            const scienceBox = document.getElementById('story-science-box');
+            const scienceText = document.getElementById('story-science-text');
+            if (scienceBox && scienceText && data.science) {
+                scienceBox.style.backgroundColor = data.tagBg + '75';
+                scienceText.textContent = data.science;
+                scienceBox.classList.remove('hidden');
+            } else if (scienceBox) {
+                scienceBox.classList.add('hidden');
+            }
+
+            document.getElementById('story-highlights').innerHTML = (data.highlights || []).map(function (item) {
+                return (
+                    '<div class="flex items-start gap-3 bg-surface rounded-2xl p-4">' +
+                        '<img src="' + appleEmojiUrl('2728') + '" alt="" class="ios-emoji w-4 h-4 mt-0.5 shrink-0">' +
+                        '<span class="text-[13px] font-medium text-ink/85 leading-relaxed">' + item + '</span>' +
+                    '</div>'
+                );
+            }).join('');
+
+            const doListEl = document.getElementById('story-do-list');
+            if (doListEl) {
+                doListEl.innerHTML = (data.doList || []).map(function (item) {
+                    return (
+                        '<div class="flex items-start gap-2.5">' +
+                            '<span class="text-teal-800 font-extrabold text-[13px] leading-relaxed">•</span>' +
+                            '<span class="text-[12.5px] font-medium text-ink/85 leading-relaxed">' + item + '</span>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            const avoidListEl = document.getElementById('story-avoid-list');
+            if (avoidListEl) {
+                avoidListEl.innerHTML = (data.avoidList || []).map(function (item) {
+                    return (
+                        '<div class="flex items-start gap-2.5">' +
+                            '<span class="text-rose-800 font-extrabold text-[13px] leading-relaxed">•</span>' +
+                            '<span class="text-[12.5px] font-medium text-ink/85 leading-relaxed">' + item + '</span>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            switchStoryTab('overview');
+            syncModalBookmarkButton();
+            document.getElementById('story-modal').classList.remove('hidden');
+            const cardBox = document.getElementById('story-card-box');
+            if (cardBox) cardBox.scrollTop = 0;
+        }
+
+        // Funções da Página 2: Biblioteca TEA
+        function renderLibraryCategories() {
+            const box = document.getElementById('lib-categories');
+            if (!box) return;
+
+            box.innerHTML = LIBRARY_CATEGORIES.map(function (cat) {
+                const isActive = activeLibraryCategory === cat.id;
+                return (
+                    '<button type="button" onclick="selectLibraryCategory(\'' + cat.id + '\')" ' +
+                    'class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[12.5px] font-bold transition-all tap-scale ' +
+                    (isActive ? 'bg-ink text-white shadow-sm' : 'bg-white text-ink/75 shadow-card border border-white') + '">' +
+                        '<img src="' + appleEmojiUrl(cat.emoji) + '" alt="" class="ios-emoji w-3.5 h-3.5">' +
+                        '<span>' + cat.label + '</span>' +
+                    '</button>'
+                );
+            }).join('');
+
+            updateSavedBookmarksBadge();
+        }
+
+        function selectLibraryCategory(catId) {
+            activeLibraryCategory = catId;
+            safeVibrate(8);
+            renderLibraryCategories();
+            renderLibraryCards();
+        }
+
+        function handleLibrarySearch(val) {
+            librarySearchQuery = (val || '').trim().toLowerCase();
+            const clearBtn = document.getElementById('lib-clear-search');
+            if (clearBtn) {
+                if (librarySearchQuery.length > 0) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+            renderLibraryCards();
+        }
+
+        function clearLibrarySearch() {
+            const input = document.getElementById('lib-search-input');
+            if (input) input.value = '';
+            handleLibrarySearch('');
+        }
+
+        function resetLibraryFilters() {
+            activeLibraryCategory = 'todos';
+            clearLibrarySearch();
+            renderLibraryCategories();
+            renderLibraryCards();
+        }
+
+        function updateSavedBookmarksBadge() {
+            const countEl = document.getElementById('lib-saved-count');
+            if (!countEl) return;
+            countEl.textContent = bookmarkedStories.size === 1
+                ? '1 salvo'
+                : bookmarkedStories.size + ' salvos';
+        }
+
+        function toggleBookmark(event, storyKey) {
+            if (event) event.stopPropagation();
+            safeVibrate(10);
+
+            if (bookmarkedStories.has(storyKey)) {
+                bookmarkedStories.delete(storyKey);
+                showToast('Removido dos salvos');
+            } else {
+                bookmarkedStories.add(storyKey);
+                showToast('Guia salvo!');
+            }
+            persistBookmarks(bookmarkedStories);
+            updateSavedBookmarksBadge();
+            renderLibraryCards();
+            syncModalBookmarkButton();
+        }
+
+        function toggleCurrentStoryBookmark() {
+            if (!currentOpenedStoryKey) return;
+            toggleBookmark(null, currentOpenedStoryKey);
+        }
+
+        function syncModalBookmarkButton() {
+            const btn = document.getElementById('story-bookmark-btn');
+            const label = document.getElementById('story-bookmark-label');
+            if (!btn || !label || !currentOpenedStoryKey) return;
+
+            const isSaved = bookmarkedStories.has(currentOpenedStoryKey);
+            btn.classList.remove('hidden');
+            btn.classList.add('inline-flex');
+            label.textContent = isSaved ? 'Salvo ✓' : 'Salvar';
+            btn.className = isSaved
+                ? 'inline-flex px-3.5 py-1.5 rounded-full bg-pastel-lavender text-[11.5px] font-extrabold text-purple-950 items-center gap-1.5 tap-scale'
+                : 'inline-flex px-3.5 py-1.5 rounded-full bg-surface text-[11.5px] font-bold text-ink/80 items-center gap-1.5 tap-scale';
+        }
+
+        function renderLibraryCards() {
+            const grid = document.getElementById('lib-cards-grid');
+            const empty = document.getElementById('lib-empty-state');
+            const countLabel = document.getElementById('lib-results-count');
+            if (!grid) return;
+
+            const filtered = LIBRARY_CARDS.filter(function (card) {
+                const matchesCat = activeLibraryCategory === 'todos'
+                    ? true
+                    : activeLibraryCategory === 'salvos'
+                        ? bookmarkedStories.has(card.storyKey)
+                        : card.category === activeLibraryCategory;
+
+                if (!matchesCat) return false;
+                if (!librarySearchQuery) return true;
+
+                const hay = (card.title + ' ' + card.desc).toLowerCase();
+                return hay.indexOf(librarySearchQuery) !== -1;
+            });
+
+            if (countLabel) {
+                countLabel.textContent = filtered.length === 1 ? '1 guia' : filtered.length + ' guias';
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(function (card) {
+                const isSaved = bookmarkedStories.has(card.storyKey);
+                return (
+                    '<div onclick="openStory(\'' + card.storyKey + '\')" role="button" tabindex="0" ' +
+                    'class="rounded-[28px] p-5 text-left shadow-card tap-scale flex flex-col justify-between min-h-[168px] cursor-pointer transition-all border border-white/60" ' +
+                    'style="background-color:' + card.bg + ';">' +
+                        '<div class="flex items-center justify-between gap-2 mb-4">' +
+                            '<span class="w-10 h-10 rounded-full bg-white/85 backdrop-blur-sm flex items-center justify-center shadow-sm shrink-0">' +
+                                '<img src="' + appleEmojiUrl(card.emoji) + '" alt="" class="ios-emoji w-5 h-5">' +
+                            '</span>' +
+                            '<div class="flex items-center gap-1.5">' +
+                                '<span class="px-3 py-1 rounded-full bg-white/75 text-[11px] font-bold text-ink/80">' +
+                                    card.readTime +
+                                '</span>' +
+                                '<button type="button" onclick="toggleBookmark(event, \'' + card.storyKey + '\')" ' +
+                                'aria-label="Salvar guia" ' +
+                                'class="w-8 h-8 rounded-full flex items-center justify-center transition-all tap-scale ' +
+                                (isSaved ? 'bg-ink text-white shadow-sm' : 'bg-white/75 text-ink/60 hover:text-ink') + '">' +
+                                    '<svg class="w-3.5 h-3.5" fill="' + (isSaved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">' +
+                                        '<path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />' +
+                                    '</svg>' +
+                                '</button>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div>' +
+                            '<h3 class="font-display text-[16px] font-extrabold text-ink leading-snug mb-1.5">' +
+                                card.title +
+                            '</h3>' +
+                            '<p class="text-[12.5px] font-medium text-ink/75 leading-relaxed">' +
+                                card.desc +
+                            '</p>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        // Lógica do Card Interativo "Mito ou Verdade?"
+        function renderMythCard() {
+            const item = MYTH_CARDS[currentMythIndex];
+            if (!item) return;
+
+            const prog = document.getElementById('myth-progress');
+            const stmt = document.getElementById('myth-statement');
+            const actions = document.getElementById('myth-actions');
+            const ansBox = document.getElementById('myth-answer-box');
+
+            if (prog) prog.textContent = (currentMythIndex + 1) + ' de ' + MYTH_CARDS.length;
+            if (stmt) stmt.textContent = item.statement;
+            if (actions) actions.classList.remove('hidden');
+            if (ansBox) ansBox.classList.add('hidden');
+        }
+
+        function answerMyth(userChoseTruth) {
+            const item = MYTH_CARDS[currentMythIndex];
+            if (!item) return;
+            safeVibrate(10);
+
+            const gotItRight = userChoseTruth === item.isTruth;
+            document.getElementById('myth-actions').classList.add('hidden');
+
+            const emojiEl = document.getElementById('myth-result-emoji');
+            const titleEl = document.getElementById('myth-result-title');
+            const expEl = document.getElementById('myth-explanation');
+
+            emojiEl.src = appleEmojiUrl(gotItRight ? '1f389' : '1f4a1');
+            titleEl.textContent = gotItRight
+                ? 'Você acertou!'
+                : (item.isTruth ? 'Na verdade, é Verdade!' : 'Na verdade, é Mito!');
+            expEl.textContent = item.explanation;
+
+            document.getElementById('myth-answer-box').classList.remove('hidden');
+        }
+
+        function nextMyth() {
+            safeVibrate(8);
+            currentMythIndex = (currentMythIndex + 1) % MYTH_CARDS.length;
+            renderMythCard();
+        }
+
+        // Transição suave da Tela de Boas-Vindas para a Página Inicial
+        function enterApp() {
+            safeVibrate(12);
+            const welcome = document.getElementById('welcome-screen');
+            welcome.classList.add('screen-fade-out');
+            setTimeout(function () {
+                welcome.classList.add('hidden');
+            }, 460);
+        }
+
+        function reopenWelcome() {
+            safeVibrate(8);
+            const welcome = document.getElementById('welcome-screen');
+            welcome.classList.remove('hidden');
+            // Força reflow para animar suavemente
+            void welcome.offsetWidth;
+            welcome.classList.remove('screen-fade-out');
+        }
+
+        // Renderiza os 8 emojis nativos do iOS com múltipla escolha e rótulo abaixo
+        function renderMoodGrid() {
+            const grid = document.getElementById('mood-grid');
+            if (!grid) return;
+
+            grid.innerHTML = MOOD_OPTIONS.map(function (item) {
+                const isSelected = selectedMoods.has(item.id);
+                return (
+                    '<button type="button" onclick="toggleMood(\'' + item.id + '\')" ' +
+                    'class="relative flex flex-col items-center justify-start py-2.5 px-2 rounded-[22px] transition-all tap-scale border-2 min-w-0 ' +
+                    (isSelected ? 'bg-surface/90 shadow-sm -translate-y-0.5' : 'bg-transparent border-transparent hover:bg-surface/60') + '" ' +
+                    'style="' + (isSelected ? 'border-color:' + item.ring + '; background-color:' + item.bg + '55;' : '') + '">' +
+                        '<div class="relative w-12 h-12 rounded-full flex items-center justify-center mb-2 shrink-0 transition-transform ' + (isSelected ? 'scale-105' : '') + '" style="background-color:' + item.bg + ';">' +
+                            '<img src="' + appleEmojiUrl(item.code) + '" onerror="this.onerror=null;this.src=\'' + appleEmojiUrl(item.fallback) + '\';" alt="' + item.label + '" class="ios-emoji w-7 h-7">' +
+                            (isSelected
+                                ? '<span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-ink text-white flex items-center justify-center text-[9px] font-bold shadow">✓</span>'
+                                : '') +
+                        '</div>' +
+                        '<span class="w-full text-[11px] leading-[1.25] tracking-tight text-center break-words hyphens-auto px-0.5 ' + (isSelected ? 'font-extrabold text-ink' : 'font-semibold text-ink/75') + '">' +
+                            item.label +
+                        '</span>' +
+                    '</button>'
+                );
+            }).join('');
+
+            updateMoodFeedback();
+            evaluateSaveRecordVisibility();
+        }
+
+        function toggleMood(id) {
+            if (selectedMoods.has(id)) {
+                selectedMoods.delete(id);
+            } else {
+                selectedMoods.add(id);
+            }
+            safeVibrate(10);
+            renderMoodGrid();
+        }
+
+        function clearSelectedMoods() {
+            selectedMoods.clear();
+            renderMoodGrid();
+        }
+
+        function updateMoodFeedback() {
+            const box = document.getElementById('mood-feedback');
+            const text = document.getElementById('mood-feedback-text');
+            const badge = document.getElementById('mood-counter-badge');
+
+            if (selectedMoods.size === 0) {
+                box.classList.add('hidden');
+                badge.classList.add('hidden');
+                return;
+            }
+
+            const labels = MOOD_OPTIONS
+                .filter(function (m) { return selectedMoods.has(m.id); })
+                .map(function (m) { return m.label; });
+
+            badge.textContent = selectedMoods.size === 1 ? '1 selecionado' : selectedMoods.size + ' selecionados';
+            badge.classList.remove('hidden');
+
+            const hasContext = currentNoteText.length > 0 || activeSuggestions.size > 0;
+            text.textContent = hasContext
+                ? labels.join(', ')
+                : labels.join(', ') + ' • Adicione uma nota';
+            box.classList.remove('hidden');
+        }
+
+        // Bottom Sheet de Notas & Sugestões
+        function renderNoteSuggestions() {
+            const container = document.getElementById('note-suggestions-grid');
+            if (!container) return;
+
+            container.innerHTML = NOTE_SUGGESTIONS.map(function (s) {
+                const isSelected = modalDraftSuggestions.has(s.id);
+                return (
+                    '<button type="button" onclick="toggleNoteSuggestion(\'' + s.id + '\')" ' +
+                    'class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-semibold transition-all tap-scale border ' +
+                    (isSelected ? 'bg-ink text-white border-ink shadow-sm' : 'text-ink/85 border-transparent') + '" ' +
+                    'style="' + (isSelected ? '' : 'background-color:' + s.bg + 'B3;') + '">' +
+                        '<img src="' + appleEmojiUrl(s.code) + '" onerror="this.onerror=null;this.src=\'' + appleEmojiUrl(s.fallback) + '\';" alt="" class="ios-emoji w-4 h-4 shrink-0">' +
+                        '<span>' + s.label + '</span>' +
+                    '</button>'
+                );
+            }).join('');
+        }
+
+        function toggleNoteSuggestion(id) {
+            if (modalDraftSuggestions.has(id)) {
+                modalDraftSuggestions.delete(id);
+            } else {
+                modalDraftSuggestions.add(id);
+            }
+            safeVibrate(8);
+            renderNoteSuggestions();
+        }
+
+        function openNoteSheet() {
+            modalDraftSuggestions.clear();
+            activeSuggestions.forEach(function (id) { modalDraftSuggestions.add(id); });
+            document.getElementById('quick-note-input').value = currentNoteText;
+            renderNoteSuggestions();
+            document.getElementById('note-modal').classList.remove('hidden');
+        }
+
+        function closeNoteSheet() {
+            document.getElementById('note-modal').classList.add('hidden');
+        }
+
+        function clearNoteDraft() {
+            modalDraftSuggestions.clear();
+            document.getElementById('quick-note-input').value = '';
+            renderNoteSuggestions();
+        }
+
+        function saveQuickNote() {
+            const input = document.getElementById('quick-note-input');
+            currentNoteText = input.value.trim();
+
+            activeSuggestions.clear();
+            modalDraftSuggestions.forEach(function (id) { activeSuggestions.add(id); });
+
+            updateNotePreviewBar();
+            updateMoodFeedback();
+            evaluateSaveRecordVisibility();
+            closeNoteSheet();
+
+            if (currentNoteText.length > 0 || activeSuggestions.size > 0) {
+                if (selectedMoods.size === 0) {
+                    showToast('Nota salva • Escolha um emoji');
+                } else {
+                    showToast('Nota adicionada!');
+                }
+            }
+        }
+
+        function updateNotePreviewBar() {
+            const titleEl = document.getElementById('note-preview-title');
+            const subEl = document.getElementById('note-preview-sub');
+            const badgeEl = document.getElementById('note-action-badge');
+
+            const chosenSuggs = NOTE_SUGGESTIONS.filter(function (s) { return activeSuggestions.has(s.id); });
+            const hasNote = currentNoteText.length > 0;
+            const hasSuggs = chosenSuggs.length > 0;
+
+            if (!hasNote && !hasSuggs) {
+                titleEl.textContent = 'Adicionar nota ou sugestão';
+                subEl.textContent = 'Gatilhos, conquistas ou contexto';
+                badgeEl.textContent = '+';
+                badgeEl.className = 'w-8 h-8 rounded-full bg-surface flex items-center justify-center text-ink font-bold text-lg leading-none shrink-0';
+                return;
+            }
+
+            if (hasNote && hasSuggs) {
+                titleEl.textContent = currentNoteText;
+                subEl.textContent = chosenSuggs.map(function (s) { return s.label; }).join(' • ');
+            } else if (hasSuggs) {
+                titleEl.textContent = chosenSuggs.map(function (s) { return s.label; }).join(' • ');
+                subEl.textContent = 'Toque para editar';
+            } else {
+                titleEl.textContent = currentNoteText;
+                subEl.textContent = 'Toque para editar';
+            }
+
+            badgeEl.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z" /></svg>';
+            badgeEl.className = 'w-8 h-8 rounded-full bg-pastel-lavender text-ink flex items-center justify-center shrink-0';
+        }
+
+        // Exibe o card "Guardar registro" assim que houver Emoji(s) + (Nota ou Sugestão)
+        function evaluateSaveRecordVisibility() {
+            const wrapper = document.getElementById('save-record-wrapper');
+            const emojisBox = document.getElementById('save-record-emojis');
+            const summaryEl = document.getElementById('save-record-summary');
+
+            const hasMood = selectedMoods.size > 0;
+            const hasContext = currentNoteText.length > 0 || activeSuggestions.size > 0;
+
+            if (!hasMood || !hasContext) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+
+            const chosenMoods = MOOD_OPTIONS.filter(function (m) { return selectedMoods.has(m.id); });
+            emojisBox.innerHTML = chosenMoods.slice(0, 4).map(function (m) {
+                return (
+                    '<div class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center shadow-sm" style="background:' + m.bg + '">' +
+                        '<img src="' + appleEmojiUrl(m.code) + '" onerror="this.onerror=null;this.src=\'' + appleEmojiUrl(m.fallback) + '\';" alt="' + m.label + '" class="ios-emoji w-4 h-4">' +
+                    '</div>'
+                );
+            }).join('');
+
+            const chosenSuggs = NOTE_SUGGESTIONS.filter(function (s) { return activeSuggestions.has(s.id); });
+            const summaryParts = [];
+            if (chosenSuggs.length > 0) {
+                summaryParts.push(chosenSuggs.map(function (s) { return s.label; }).join(', '));
+            }
+            if (currentNoteText) {
+                summaryParts.push('"' + currentNoteText + '"');
+            }
+
+            summaryEl.textContent = summaryParts.join(' — ');
+            wrapper.classList.remove('hidden');
+        }
+
+        // Salva o registro completo no histórico para a futura página "Meus registros"
+        function saveFullRecord() {
+            if (selectedMoods.size === 0 || (currentNoteText.length === 0 && activeSuggestions.size === 0)) {
+                return;
+            }
+
+            const now = new Date();
+            const chosenMoods = MOOD_OPTIONS
+                .filter(function (m) { return selectedMoods.has(m.id); })
+                .map(function (m) {
+                    return { id: m.id, label: m.label, code: m.code, fallback: m.fallback, bg: m.bg };
+                });
+
+            const chosenSuggs = NOTE_SUGGESTIONS
+                .filter(function (s) { return activeSuggestions.has(s.id); })
+                .map(function (s) {
+                    return { id: s.id, label: s.label, code: s.code, fallback: s.fallback, bg: s.bg };
+                });
+
+            const record = {
+                id: Date.now(),
+                isoDate: now.toISOString(),
+                dateLabel: now.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }),
+                timeLabel: now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+                moods: chosenMoods,
+                suggestions: chosenSuggs,
+                note: currentNoteText
+            };
+
+            savedRecords.unshift(record);
+            persistRecords(savedRecords);
+            safeVibrate([12, 35, 15]);
+
+            // Limpa o rascunho atual após guardar
+            selectedMoods.clear();
+            activeSuggestions.clear();
+            modalDraftSuggestions.clear();
+            currentNoteText = '';
+            document.getElementById('quick-note-input').value = '';
+
+            renderMoodGrid();
+            updateNotePreviewBar();
+            evaluateSaveRecordVisibility();
+            updateSavedCountBanner();
+            showToast('Registro salvo!');
+        }
+
+        function updateSavedCountBanner() {
+            const banner = document.getElementById('saved-count-banner');
+            const text = document.getElementById('saved-count-text');
+            const dot = document.getElementById('nav-records-dot');
+
+            if (savedRecords.length === 0) {
+                banner.classList.add('hidden');
+                if (dot) dot.classList.add('hidden');
+                return;
+            }
+
+            text.textContent = savedRecords.length === 1
+                ? '1 registro salvo'
+                : savedRecords.length + ' registros salvos';
+            banner.classList.remove('hidden');
+            if (dot) dot.classList.remove('hidden');
+        }
+
+        // Renderiza a Página 4: Meus Registros
+        function renderRecordsPage() {
+            const listEl = document.getElementById('records-list');
+            const emptyEl = document.getElementById('records-empty-state');
+            const totalEl = document.getElementById('records-stat-total');
+            const countEl = document.getElementById('records-list-count');
+            const clearAllBtn = document.getElementById('records-clear-all-btn');
+            const topEmojiBox = document.getElementById('records-stat-top-emoji-box');
+            const topLabel = document.getElementById('records-stat-top-label');
+            const weekGrid = document.getElementById('records-week-grid');
+            const weekBadge = document.getElementById('records-week-badge');
+
+            if (!listEl || !emptyEl) return;
+
+            totalEl.textContent = String(savedRecords.length);
+            countEl.textContent = savedRecords.length === 1 ? '1 item' : savedRecords.length + ' itens';
+
+            // Preenche a faixa dos últimos 7 dias
+            if (weekGrid && weekBadge) {
+                const dayNames = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+                const today = new Date();
+                let activeDays = 0;
+                const cells = [];
+
+                for (let i = 6; i >= 0; i--) {
+                    const d = new Date(today);
+                    d.setDate(today.getDate() - i);
+                    const key = d.toISOString().slice(0, 10);
+                    const dayRecords = savedRecords.filter(function (rec) {
+                        return rec.isoDate && rec.isoDate.slice(0, 10) === key;
+                    });
+                    const hasData = dayRecords.length > 0;
+                    if (hasData) activeDays += 1;
+
+                    const firstMood = hasData && dayRecords[0].moods && dayRecords[0].moods[0]
+                        ? dayRecords[0].moods[0]
+                        : null;
+
+                    cells.push(
+                        '<div class="flex flex-col items-center gap-1.5">' +
+                            '<div class="w-9 h-9 rounded-full flex items-center justify-center transition-all ' +
+                            (hasData ? 'shadow-sm ring-2 ring-white' : 'bg-surface') + '" ' +
+                            (firstMood ? 'style="background:' + (firstMood.bg || '#ECE2FE') + '"' : '') + '>' +
+                                (firstMood
+                                    ? '<img src="' + appleEmojiUrl(firstMood.code) + '" onerror="this.onerror=null;this.src=\'' + appleEmojiUrl(firstMood.fallback || '2728') + '\';" alt="" class="ios-emoji w-5 h-5">'
+                                    : '<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>') +
+                            '</div>' +
+                            '<span class="text-[11px] font-bold ' + (i === 0 ? 'text-ink' : 'text-muted') + '">' +
+                                dayNames[d.getDay()] +
+                            '</span>' +
+                        '</div>'
+                    );
+                }
+
+                weekGrid.innerHTML = cells.join('');
+                weekBadge.textContent = activeDays === 1 ? '1 dia ativo' : activeDays + ' dias ativos';
+            }
+
+            if (savedRecords.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                if (clearAllBtn) clearAllBtn.classList.add('hidden');
+                topLabel.textContent = '—';
+                topEmojiBox.innerHTML = '<img src="' + appleEmojiUrl('2728') + '" alt="" class="ios-emoji w-4 h-4">';
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            if (clearAllBtn) clearAllBtn.classList.remove('hidden');
+
+            // Calcula o estado emocional/sensorial mais frequente
+            const freq = {};
+            savedRecords.forEach(function (rec) {
+                (rec.moods || []).forEach(function (m) {
+                    if (!freq[m.id]) freq[m.id] = { count: 0, item: m };
+                    freq[m.id].count += 1;
+                });
+            });
+            const topEntry = Object.values(freq).sort(function (a, b) { return b.count - a.count; })[0];
+            if (topEntry && topEntry.item) {
+                topLabel.textContent = topEntry.item.label;
+                topEmojiBox.innerHTML = '<img src="' + appleEmojiUrl(topEntry.item.code) + '" onerror="this.onerror=null;this.src=\'' + appleEmojiUrl(topEntry.item.fallback || '2728') + '\';" alt="" class="ios-emoji w-5 h-5">';
+            }
+
+            listEl.innerHTML = savedRecords.map(function (rec) {
+                const moodsHtml = (rec.moods || []).map(function (m) {
+                    return (
+                        '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-bold text-ink/85" style="background:' + (m.bg || '#ECE2FE') + '">' +
+                            '<img src="' + appleEmojiUrl(m.code) + '" onerror="this.onerror=null;this.src=\'' + appleEmojiUrl(m.fallback || '1f642') + '\';" alt="" class="ios-emoji w-3.5 h-3.5">' +
+                            '<span>' + m.label + '</span>' +
+                        '</span>'
+                    );
+                }).join('');
+
+                const suggsHtml = (rec.suggestions || []).map(function (s) {
+                    return (
+                        '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-[11px] font-semibold text-ink/75">' +
+                            '<img src="' + appleEmojiUrl(s.code) + '" onerror="this.onerror=null;this.src=\'' + appleEmojiUrl(s.fallback || '2728') + '\';" alt="" class="ios-emoji w-3 h-3">' +
+                            '<span>' + s.label + '</span>' +
+                        '</span>'
+                    );
+                }).join('');
+
+                const noteHtml = rec.note
+                    ? '<p class="text-[13px] text-ink/85 leading-relaxed bg-surface/75 rounded-2xl px-4 py-3 mt-3">' + rec.note.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>'
+                    : '';
+
+                return (
+                    '<article class="bg-white rounded-[26px] p-5 shadow-card border border-white pop-in">' +
+                        '<div class="flex items-center justify-between gap-2 mb-3">' +
+                            '<span class="text-[11.5px] font-bold text-muted">' + (rec.dateLabel || '') + ' • ' + (rec.timeLabel || '') + '</span>' +
+                            '<button type="button" onclick="deleteRecord(' + rec.id + ')" aria-label="Excluir registro" class="w-7 h-7 rounded-full bg-surface text-muted hover:text-rose-600 text-[12px] font-bold flex items-center justify-center tap-scale">✕</button>' +
+                        '</div>' +
+                        '<div class="flex flex-wrap gap-2">' + moodsHtml + '</div>' +
+                        (suggsHtml ? '<div class="flex flex-wrap gap-1.5 mt-2.5">' + suggsHtml + '</div>' : '') +
+                        noteHtml +
+                    '</article>'
+                );
+            }).join('');
+        }
+
+        function deleteRecord(id) {
+            savedRecords = savedRecords.filter(function (r) { return r.id !== id; });
+            persistRecords(savedRecords);
+            updateSavedCountBanner();
+            renderRecordsPage();
+            safeVibrate(8);
+            showToast('Registro removido');
+        }
+
+        function clearAllRecords() {
+            if (savedRecords.length === 0) return;
+            savedRecords = [];
+            persistRecords(savedRecords);
+            updateSavedCountBanner();
+            renderRecordsPage();
+            safeVibrate(10);
+            showToast('Histórico limpo');
+        }
+
+        function closeStory() {
+            document.getElementById('story-modal').classList.add('hidden');
+        }
+
+        function openTipOfDay() {
+            openStory('espectro');
+        }
+
+        function previewNextTab(tabName) {
+            showToast('Próxima etapa: página ' + tabName);
+        }
+
+        function openEmailClient(event) {
+            if (event) event.preventDefault();
+            safeVibrate(8);
+
+            const email = 'alphasadboy7@gmail.com';
+            const mailtoUrl = 'mailto:' + email + '?subject=' + encodeURIComponent('Contato - BiblioTEA');
+
+            // Copia o endereço como garantia extra (útil em previews/iframes)
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = email;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            } catch (e) {}
+
+            // Tenta abrir o app de e-mail do celular diretamente
+            try {
+                window.location.href = mailtoUrl;
+            } catch (e) {}
+
+            showToast('Abrindo e-mail: ' + email);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('ios-toast');
+            const text = document.getElementById('ios-toast-text');
+            text.textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-3');
+            }, 2600);
+        }
+
+        // Manifest PWA embutido com proteção total contra erros de iframe
+        let deferredInstallPrompt = null;
+
+        function setupPwaManifest() {
+            try {
+                const iconDataUrl = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='120' fill='%23F5F6FA'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='64' y1='128' x2='448' y2='384' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF7B9C'/%3E%3Cstop offset='25%25' stop-color='%23FFB36B'/%3E%3Cstop offset='50%25' stop-color='%236CD4B8'/%3E%3Cstop offset='75%25' stop-color='%2370B5F9'/%3E%3Cstop offset='100%25' stop-color='%23A585F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M168 328C123 328 88 296 88 256C88 216 123 184 168 184C217 184 242 256 256 256C270 256 295 328 344 328C389 328 424 296 424 256C424 216 389 184 344 184C295 184 270 256 256 256C242 256 217 328 168 328Z' fill='none' stroke='url(%23g)' stroke-width='40' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+                const manifest = {
+                    name: 'BiblioTEA — Universo TEA',
+                    short_name: 'BiblioTEA',
+                    description: 'Um espaço leve, calmo e visual para compreender e acolher o espectro autista.',
+                    start_url: '.',
+                    scope: '.',
+                    display: 'standalone',
+                    orientation: 'portrait',
+                    background_color: '#F5F6FA',
+                    theme_color: '#F5F6FA',
+                    icons: [
+                        { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = url;
+                document.head.appendChild(link);
+            } catch (e) {}
+
+            // Registra Service Worker embutido quando permitido pelo ambiente
+            try {
+                if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                    const swCode = "self.addEventListener('install', function(){ self.skipWaiting(); }); self.addEventListener('activate', function(e){ e.waitUntil(self.clients.claim()); }); self.addEventListener('fetch', function(){});";
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(function () {});
+                }
+            } catch (e) {}
+
+            // Captura o prompt nativo de instalação (Android / Chrome / Edge)
+            window.addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                const btn = document.getElementById('pwa-install-btn');
+                if (btn) btn.classList.remove('hidden');
+            });
+
+            window.addEventListener('appinstalled', function () {
+                deferredInstallPrompt = null;
+                const btn = document.getElementById('pwa-install-btn');
+                if (btn) btn.classList.add('hidden');
+                showToast('BiblioTEA instalado!');
+            });
+
+            // No iOS (Safari) fora do modo standalone, exibe o botão para orientar a instalação
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isIos && !isStandalone) {
+                const btn = document.getElementById('pwa-install-btn');
+                if (btn) btn.classList.remove('hidden');
+            }
+        }
+
+        function triggerPwaInstall() {
+            safeVibrate(10);
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then(function (choice) {
+                    if (choice && choice.outcome === 'accepted') {
+                        showToast('Instalando BiblioTEA...');
+                    }
+                    deferredInstallPrompt = null;
+                    const btn = document.getElementById('pwa-install-btn');
+                    if (btn) btn.classList.add('hidden');
+                }).catch(function () {});
+                return;
+            }
+            showToast('No iPhone: Compartilhar → Tela de Início');
+        }
+
+        // Inicialização segura
+        renderMoodGrid();
+        updateSavedCountBanner();
+        renderLibraryCategories();
+        renderLibraryCards();
+        renderMythCard();
+        updateCalmVisuals();
+        renderRecordsPage();
+        setupPwaManifest();
+    </script>
+</body>
+</html>
